@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Engineer 2026: The Definitive Masterclass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; }
+        h1,h2,h3,h4,.font-display { font-family: 'Syne', sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #080d14; }
+        ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+        .chart-container { position: relative; width: 100%; height: 320px; }
+
+        /* Code blocks */
+        pre {
+            background: #060a10 !important;
+            border: 1px solid #1e3a5f;
+            border-left: 3px solid #2563eb;
+            border-radius: 6px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            line-height: 1.7;
+        }
+        pre code { color: #7dd3fc; }
+        .comment { color: #475569; }
+        .keyword { color: #a78bfa; }
+        .string { color: #34d399; }
+        .number { color: #fb923c; }
+
+        /* Topic content styles */
+        .topic-body p { margin-bottom: 1rem; line-height: 1.8; color: #94a3b8; font-size: 0.95rem; }
+        .topic-body h3 { color: #f1f5f9; font-size: 1.3rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid #1e293b; font-family: 'Syne', sans-serif; }
+        .topic-body h4 { color: #cbd5e1; font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; font-family: 'Syne', sans-serif; }
+        .topic-body ul { list-style: none; margin: 0 0 1rem 0; padding: 0; }
+        .topic-body ul li { padding: 0.3rem 0 0.3rem 1.25rem; color: #94a3b8; font-size: 0.93rem; position: relative; }
+        .topic-body ul li::before { content: '›'; position: absolute; left: 0; color: #2563eb; font-weight: 700; }
+        .topic-body ol { list-style: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+        .topic-body ol li { padding: 0.25rem 0; color: #94a3b8; font-size: 0.93rem; }
+        .topic-body strong { color: #e2e8f0; }
+
+        /* Callout boxes */
+        .callout-info { background: rgba(37,99,235,0.08); border-left: 3px solid #2563eb; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+        .callout-warn { background: rgba(234,179,8,0.08); border-left: 3px solid #eab308; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+        .callout-danger { background: rgba(239,68,68,0.08); border-left: 3px solid #ef4444; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+        .callout-success { background: rgba(52,211,153,0.08); border-left: 3px solid #34d399; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+        .callout-info p, .callout-warn p, .callout-danger p, .callout-success p { margin: 0; font-size: 0.9rem; }
+
+        /* Tab styles */
+        .tab-btn { border-bottom: 2px solid transparent; transition: all 0.2s; font-family: 'Syne', sans-serif; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; }
+        .tab-btn.active { border-bottom-color: #2563eb; color: #7dd3fc; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* Nav */
+        .nav-item { border-right: 3px solid transparent; transition: all 0.18s; font-size: 0.83rem; }
+        .nav-item:hover { background: #0f1a2e; color: #e2e8f0; }
+        .nav-item.active { background: #0f1a2e; color: #7dd3fc; border-right-color: #2563eb; }
+
+        /* Situation cheatsheet */
+        .situation-card { background: #0a1628; border: 1px solid #1e3a5f; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+        .situation-card .situation { color: #fbbf24; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.5rem; font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+        .situation-card .cmd { color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; background: #060a10; padding: 0.3rem 0.6rem; border-radius: 4px; display: inline-block; margin: 0.2rem 0; }
+        .situation-card .watchout { color: #f87171; font-size: 0.8rem; margin-top: 0.4rem; }
+        .situation-card .note { color: #64748b; font-size: 0.8rem; margin-top: 0.25rem; }
+
+        /* Background block */
+        .background-block { background: linear-gradient(135deg, #0a1628 0%, #0f1e38 100%); border: 1px solid #1e3a5f; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; position: relative; overflow: hidden; }
+        .background-block::before { content: 'WHY THIS MATTERS'; position: absolute; top: 1rem; right: 1.25rem; font-family: 'Syne', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; color: #1e3a5f; font-weight: 700; }
+        .background-block p { color: #7dd3fc; font-size: 0.93rem; line-height: 1.75; margin: 0; }
+
+        /* Capstone */
+        .capstone-body { background: #060d1a; border: 1px solid #1e3a5f; border-radius: 10px; padding: 2rem; }
+        .capstone-body h3 { color: #f1f5f9; font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-top: 0; margin-bottom: 0.5rem; }
+        .capstone-body .step { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+        .capstone-body .step-num { background: #2563eb; color: white; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; font-family: 'Syne', sans-serif; }
+        .capstone-body .step-content { color: #94a3b8; font-size: 0.92rem; line-height: 1.7; }
+        .capstone-body .step-content strong { color: #e2e8f0; }
+
+        /* Animations */
+        @keyframes fadeSlide { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+        .animate-in { animation: fadeSlide 0.35s ease forwards; }
+
+        /* Home stats */
+        .stat-card { background: #0a1628; border: 1px solid #1e3a5f; border-radius: 10px; padding: 1.5rem; text-align: center; }
+        .stat-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: #7dd3fc; }
+        .stat-label { font-size: 0.78rem; color: #475569; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+    </style>
+</head>
+<body class="bg-[#060d1a] text-slate-300 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside style="width:280px;min-width:280px" class="bg-[#040810] flex flex-col border-r border-[#1e3a5f] z-20 overflow-hidden">
+        <div class="p-5 border-b border-[#1e3a5f] cursor-pointer" onclick="loadView('home')">
+            <div class="flex items-center gap-3">
+                <span style="font-size:1.6rem">⎈</span>
+                <div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#f1f5f9">DevOps 2026</div>
+                    <div style="font-size:0.65rem;color:#1e3a5f;letter-spacing:0.15em;text-transform:uppercase;font-family:'Syne',sans-serif">Definitive Masterclass</div>
+                </div>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto py-3">
+            <nav id="sidebar-nav" class="space-y-0.5 px-2"></nav>
+        </div>
+        <div class="p-3 border-t border-[#1e3a5f]" style="font-size:0.7rem;color:#1e3a5f;text-align:center;font-family:'Syne',sans-serif;letter-spacing:0.1em">12 TOPICS · FULL DEPTH · 2026</div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        <header class="h-14 bg-[#040810]/90 backdrop-blur border-b border-[#1e3a5f] flex items-center px-8 justify-between sticky top-0 z-10">
+            <h2 id="top-bar-title" style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#f1f5f9"></h2>
+            <span style="font-size:0.7rem;color:#2563eb;border:1px solid #1e3a5f;padding:0.25rem 0.75rem;border-radius:99px;font-family:'Syne',sans-serif;letter-spacing:0.08em">✦ 2026 EDITION</span>
+        </header>
+        <div id="content-container" class="flex-1 overflow-y-auto p-8"></div>
+    </main>
+
+<script>
+const topics = [
+  {
+    id:'t1', icon:'📦', short:'Git & Version Control',
+    title:'1. Git & Version Control',
+    subtitle:'The heartbeat of every DevOps pipeline.',
+    background:`Every automated pipeline — your CI/CD triggers, your IaC deployments, your config rollouts — starts with a Git event. A push, a merge, a tag. Git is not just version control; it is the single source of truth that drives the entire DevOps feedback loop. Without mastering Git internals, you will always be fighting your tooling instead of trusting it. In 2026, trunk-based development and GitOps (treating Git as the desired-state database for infrastructure) have made Git the most critical operational primitive in the stack.`,
+    concept:`
+      <h3>What Git Actually Is Under the Hood</h3>
+      <p>Git is a <strong>content-addressable filesystem</strong> layered with a version control interface on top. It does not store diffs — it stores snapshots. Every object in Git is identified by its SHA-1 hash (moving to SHA-256 in newer versions).</p>
+      <p>There are four object types in the Git object store:</p>
+      <ul>
+        <li><strong>Blob:</strong> The raw content of a file. No filename, no metadata.</li>
+        <li><strong>Tree:</strong> A directory. Maps filenames to blobs or other trees.</li>
+        <li><strong>Commit:</strong> Points to a tree, has author metadata, and points to parent commit(s).</li>
+        <li><strong>Tag:</strong> An annotated pointer to a specific commit.</li>
+      </ul>
+      <p>These form a <strong>Directed Acyclic Graph (DAG)</strong>. Branches are simply lightweight movable pointers (stored as a 41-byte file in <code>.git/refs/heads/</code>) pointing to a commit SHA. HEAD is a pointer to whichever branch you are currently on.</p>
+      <pre><code><span class="comment"># Inspect Git's internal object store directly</span>
+git cat-file -t HEAD          <span class="comment"># type: "commit"</span>
+git cat-file -p HEAD          <span class="comment"># print commit object</span>
+git cat-file -p HEAD^{tree}   <span class="comment"># print root tree</span>
+git ls-tree HEAD              <span class="comment"># list files in root tree</span>
+
+<span class="comment"># See where HEAD and your branch pointer live on disk</span>
+cat .git/HEAD                 <span class="comment"># → ref: refs/heads/main</span>
+cat .git/refs/heads/main      <span class="comment"># → SHA-1 hash</span></code></pre>
+
+      <h3>The Three Trees (Staging Model)</h3>
+      <p>Git manages three "trees" simultaneously. Understanding them eliminates 90% of Git confusion:</p>
+      <ul>
+        <li><strong>Working Directory:</strong> Your actual files on disk. Git calls modifications here "unstaged".</li>
+        <li><strong>Index (Staging Area):</strong> A binary file at <code>.git/index</code>. Acts as the proposed next commit.</li>
+        <li><strong>HEAD:</strong> The last commit. The starting point for comparisons.</li>
+      </ul>
+      <div class="callout-info"><p><strong>2026 Industry Shift — Trunk-Based Development:</strong> The industry has largely moved away from GitFlow (long-lived develop/release/hotfix branches) toward short-lived feature branches that merge directly to <code>main</code> within hours or a day. Feature flags decouple deployment from release. Fewer branches, faster integration, fewer merge conflicts.</p></div>
+
+      <h3>GitOps — Git as Infrastructure State</h3>
+      <p>GitOps treats your Git repository as the desired-state definition for your entire infrastructure. Tools like ArgoCD and FluxCD watch a Git repo and automatically reconcile the live cluster state to match what's in Git. This means a pull request IS a deployment. A revert IS a rollback. Git becomes your operational control plane.</p>
+    `,
+    deepdive:`
+      <h3>Advanced Branching: Rebase vs Merge</h3>
+      <p><code>git merge</code> creates a new merge commit preserving all history. <code>git rebase</code> rewrites history by replaying your commits on top of another branch tip — producing a linear, cleaner history.</p>
+      <pre><code><span class="comment"># Scenario: feature branch is behind main by 3 commits</span>
+git switch feature/auth
+git rebase main          <span class="comment"># replays feature commits on top of latest main</span>
+
+<span class="comment"># Resolve conflicts during rebase</span>
+git status               <span class="comment"># see conflicted files</span>
+<span class="comment"># ... fix conflicts ...</span>
+git add resolved-file.py
+git rebase --continue
+
+<span class="comment"># Abort if things go wrong</span>
+git rebase --abort</code></pre>
+      <div class="callout-warn"><p><strong>Pitfall:</strong> Never rebase commits that have already been pushed to a shared remote. It rewrites history and will force-push, breaking teammates' local copies. Rebase is for cleaning up your local work before sharing.</p></div>
+
+      <h3>Interactive Rebase — Rewriting History</h3>
+      <p>Interactive rebase is a power tool for cleaning up messy commit history before merging. Use it to squash WIP commits, reorder, split, or edit commit messages.</p>
+      <pre><code><span class="comment"># Rewrite the last 4 commits interactively</span>
+git rebase -i HEAD~4
+
+<span class="comment"># In the editor, you'll see:</span>
+pick a1b2c3 WIP: started auth
+pick d4e5f6 WIP: more auth
+pick g7h8i9 fix typo
+pick j0k1l2 feat: complete auth module
+
+<span class="comment"># Change to:</span>
+pick a1b2c3 WIP: started auth
+squash d4e5f6 WIP: more auth
+squash g7h8i9 fix typo
+reword j0k1l2 feat: complete auth module
+
+<span class="comment"># Result: 1 clean commit with a proper message</span></code></pre>
+
+      <h3>Git Reflog — Your Safety Net</h3>
+      <p>The reflog records every position HEAD has ever pointed to, even after deletes and resets. It is your undo button for anything that seems catastrophic.</p>
+      <pre><code><span class="comment"># You did git reset --hard and lost commits. Don't panic.</span>
+git reflog                    <span class="comment"># shows all recent HEAD positions</span>
+
+<span class="comment"># Output:</span>
+<span class="comment"># abc123 HEAD@{0}: reset: moving to HEAD~3</span>
+<span class="comment"># def456 HEAD@{1}: commit: feat: payment gateway</span>
+
+<span class="comment"># Recover the lost commit</span>
+git checkout -b recovery def456
+<span class="comment"># Or reset back to it</span>
+git reset --hard def456</code></pre>
+
+      <h3>Git Bisect — Binary Search for Bugs</h3>
+      <p>When a bug appears but you don't know which commit introduced it, <code>git bisect</code> performs a binary search through commits, halving the search space at each step.</p>
+      <pre><code>git bisect start
+git bisect bad                <span class="comment"># current commit is broken</span>
+git bisect good v2.3.0        <span class="comment"># this version was fine</span>
+
+<span class="comment"># Git checks out a middle commit. You test it.</span>
+git bisect good               <span class="comment"># or: git bisect bad</span>
+<span class="comment"># Repeats until it isolates the exact bad commit</span>
+
+<span class="comment"># Automate with a test script</span>
+git bisect run pytest tests/test_payment.py
+
+git bisect reset              <span class="comment"># return to HEAD when done</span></code></pre>
+
+      <h3>Git Hooks — Enforcing Standards Automatically</h3>
+      <p>Hooks are scripts in <code>.git/hooks/</code> that Git executes at specific lifecycle points. They're the enforcement layer for code standards before code ever hits CI.</p>
+      <pre><code><span class="comment"># .git/hooks/pre-commit (must be executable: chmod +x)</span>
+#!/bin/bash
+<span class="comment"># Prevent committing secrets</span>
+if git diff --cached | grep -E "(password|secret|api_key)\s*=" ; then
+  echo "ERROR: Potential secret detected. Commit blocked."
+  exit 1
+fi
+
+<span class="comment"># Run linting on staged Python files</span>
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | grep ".py$")
+if [ -n "$STAGED" ]; then
+  flake8 $STAGED || exit 1
+fi</code></pre>
+      <pre><code><span class="comment"># .git/hooks/commit-msg — enforce conventional commits</span>
+#!/bin/bash
+MSG=$(cat "$1")
+PATTERN="^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .{1,72}$"
+if ! echo "$MSG" | grep -qE "$PATTERN"; then
+  echo "ERROR: Commit message must follow Conventional Commits format"
+  echo "Example: feat(auth): add JWT refresh token support"
+  exit 1
+fi</code></pre>
+      <div class="callout-info"><p><strong>Production Tip:</strong> Use <strong>pre-commit</strong> (the Python framework) to manage hooks declaratively via a <code>.pre-commit-config.yaml</code> file that's committed to the repo. This ensures all team members run the same hooks — not just whoever remembers to set them up.</p></div>
+
+      <h3>Git at Scale — Monorepos & Performance</h3>
+      <p>Large repositories (millions of files, gigabytes of history) require performance-specific Git features used by Google, Meta, and Microsoft.</p>
+      <pre><code><span class="comment"># Shallow clone — only get recent history (fast for CI)</span>
+git clone --depth=1 https://github.com/org/huge-repo.git
+
+<span class="comment"># Sparse checkout — only check out specific directories</span>
+git clone --no-checkout https://github.com/org/monorepo.git
+cd monorepo
+git sparse-checkout init --cone
+git sparse-checkout set services/auth services/payments
+git checkout main
+
+<span class="comment"># Partial clone — skip downloading large blobs until needed</span>
+git clone --filter=blob:none https://github.com/org/repo.git</code></pre>
+
+      <h3>Signing Commits with GPG</h3>
+      <p>In regulated environments (fintech, healthcare, government), all commits must be cryptographically signed to prove they came from the stated author.</p>
+      <pre><code><span class="comment"># Generate a GPG key</span>
+gpg --full-generate-key
+
+<span class="comment"># List keys and get the key ID</span>
+gpg --list-secret-keys --keyid-format LONG
+
+<span class="comment"># Configure Git to sign commits</span>
+git config --global user.signingkey YOUR_KEY_ID
+git config --global commit.gpgsign true
+
+<span class="comment"># Verify a signed commit</span>
+git log --show-signature -1</code></pre>
+    `,
+    cheatsheet:`
+      <p style="color:#64748b;font-size:0.82rem;margin-bottom:1.5rem;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:0.08em">Situation-Based Reference — Find the problem you're facing</p>
+
+      <div class="situation-card">
+        <div class="situation">🔴 I accidentally did git reset --hard and lost commits</div>
+        <div class="cmd">git reflog</div> → find the SHA →
+        <div class="cmd">git checkout -b recovery &lt;SHA&gt;</div>
+        <div class="note">Reflog keeps everything for 90 days by default. Nothing is truly lost.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 I need to undo the last commit but keep my changes</div>
+        <div class="cmd">git reset --soft HEAD~1</div>
+        <div class="watchout">⚠ Don't use --hard unless you want to discard changes too.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 I committed to main by accident</div>
+        <div class="cmd">git reset --soft HEAD~1</div> → <div class="cmd">git switch -c feature/correct-branch</div> → <div class="cmd">git commit</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I want to clean up 5 messy WIP commits into one before PR</div>
+        <div class="cmd">git rebase -i HEAD~5</div> → mark all but first as <code>squash</code>
+        <div class="watchout">⚠ Only do this on commits NOT yet pushed to shared remote.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 My feature branch is behind main and has conflicts</div>
+        <div class="cmd">git switch feature/my-branch</div> → <div class="cmd">git rebase main</div> → resolve conflicts → <div class="cmd">git rebase --continue</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I need to find which commit introduced a bug</div>
+        <div class="cmd">git bisect start</div> → <div class="cmd">git bisect bad</div> → <div class="cmd">git bisect good &lt;known-good-tag&gt;</div> → test at each step
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 I need to apply a single commit from another branch</div>
+        <div class="cmd">git cherry-pick &lt;SHA&gt;</div>
+        <div class="note">Use sparingly — creates duplicate commits. Better to merge or rebase.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 I want to stash work without committing</div>
+        <div class="cmd">git stash push -m "WIP: auth refactor"</div> → <div class="cmd">git stash pop</div>
+        <div class="note">Use named stashes. git stash list to see all. git stash drop to clean up.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: The Production Git Workflow Enforcer</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Simulates a real trunk-based development environment with enforced standards, conflict resolution, and audit-grade history.</p>
+
+        <p style="color:#7dd3fc;font-weight:600;font-family:'Syne',sans-serif;font-size:0.85rem;margin-bottom:1rem">FOLDER STRUCTURE</p>
+        <pre><code>devops-git-project/
+├── .pre-commit-config.yaml
+├── .git/hooks/
+│   ├── pre-commit
+│   └── commit-msg
+├── src/
+│   └── app.py
+└── tests/
+    └── test_app.py</code></pre>
+
+        <p style="color:#7dd3fc;font-weight:600;font-family:'Syne',sans-serif;font-size:0.85rem;margin:1.5rem 0 1rem">STEP-BY-STEP</p>
+
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Setup:</strong> Init a repo, create <code>src/app.py</code> with a simple function. Make an initial commit on <code>main</code>.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Install Hooks:</strong> Create the <code>pre-commit</code> hook that blocks commits if the word "password" appears in staged files. Create the <code>commit-msg</code> hook enforcing Conventional Commits format. Make them executable.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Simulate Team Work:</strong> Create <code>feature/add-user-auth</code>. Make 4 messy WIP commits. Meanwhile, add one commit directly to <code>main</code> to simulate a colleague's work on the same file.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Rebase & Conflict:</strong> Rebase your feature branch onto <code>main</code>. Manually resolve the merge conflict. Continue the rebase.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Clean History:</strong> Interactive rebase to squash all 4 WIP commits into one clean commit following the Conventional Commits standard: <code>feat(auth): add JWT-based user authentication</code>.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Recovery Drill:</strong> Do a <code>git reset --hard HEAD~2</code> to simulate an accident. Use <code>git reflog</code> to find the SHA and recover. Verify the recovered commit matches the original.</div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-content"><strong>Bisect Exercise:</strong> Introduce a bug in a new commit, then add 5 more commits. Use <code>git bisect run</code> with a test script to automatically identify the exact bad commit.</div></div>
+
+        <div class="callout-success" style="margin-top:1.5rem"><p><strong>Verification:</strong> Run <code>git log --graph --oneline --all</code> — you should see a perfectly linear history with one clean feature commit on top of main, zero merge commits, and properly formatted commit messages.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t2', icon:'🐍', short:'Programming',
+    title:'2. Programming Languages',
+    subtitle:'Python & Go: Automation, APIs, and Infrastructure tooling.',
+    background:`DevOps is not a scripting job — it's an engineering job. The difference between a DevOps engineer who writes 10-line bash scripts and one who builds reliable internal platforms is programming depth. Python is the dominant language for automation, infrastructure APIs, and data pipelines. Go is the language the cloud-native ecosystem itself is written in — Docker, Kubernetes, Terraform, Prometheus are all Go. Reading and extending these tools requires Go fluency. In 2026, writing custom Kubernetes operators and Terraform providers in Go is a senior DevOps expectation.`,
+    concept:`
+      <h3>Why Python for DevOps</h3>
+      <p>Python's strength is its ecosystem. <code>boto3</code> for AWS automation, <code>requests</code> for REST APIs, <code>paramiko</code> for SSH automation, <code>kubernetes</code> client for cluster management. Python 3.12+ brought significant performance improvements (up to 60% faster in some benchmarks) and better error messages.</p>
+      <div class="callout-info"><p><strong>2026 Standard:</strong> Always use Python 3.12+. Use <code>pyproject.toml</code> (not <code>setup.py</code>) for packaging. Use <code>uv</code> (Rust-based) instead of pip for dramatically faster dependency resolution.</p></div>
+
+      <h3>Why Go for DevOps</h3>
+      <p>Go compiles to a single static binary with no runtime dependencies — perfect for Docker images (can run in scratch/distroless). Its goroutine-based concurrency model handles thousands of simultaneous operations with minimal memory. The standard library covers HTTP, JSON, crypto, and networking without any external dependencies.</p>
+      <p>Understanding Go means you can read Kubernetes source code, write custom controllers (operators), and build CLIs that behave exactly like <code>kubectl</code>.</p>
+
+      <h3>When to Use Which</h3>
+      <ul>
+        <li><strong>Python:</strong> Automation scripts, API integrations, data processing, quick tooling, ML pipelines (MLOps)</li>
+        <li><strong>Go:</strong> Long-running services, CLIs for distribution, Kubernetes operators, anything needing a tiny Docker image</li>
+        <li><strong>Bash:</strong> Gluing existing commands, CI step scripts under 20 lines. Nothing more.</li>
+      </ul>
+    `,
+    deepdive:`
+      <h3>Python: Virtual Environments & Dependency Management</h3>
+      <p>Never install packages globally. Isolation prevents version conflicts across projects.</p>
+      <pre><code><span class="comment"># Modern approach with uv (2025/2026 standard — much faster than pip)</span>
+pip install uv
+uv venv .venv
+source .venv/bin/activate
+
+<span class="comment"># Install with lock file for reproducibility</span>
+uv pip install -r requirements.txt
+uv pip freeze > requirements.lock    <span class="comment"># exact pinned versions</span>
+
+<span class="comment"># pyproject.toml is the 2026 standard (replaces setup.py)</span></code></pre>
+      <pre><code><span class="comment"># pyproject.toml</span>
+[project]
+name = "devops-tools"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.34",
+    "requests>=2.31",
+    "pydantic>=2.0",
+]</code></pre>
+
+      <h3>Python: Error Handling Patterns in Production</h3>
+      <p>Production automation must handle failures gracefully, retry on transient errors, and log with structured context.</p>
+      <pre><code>import logging
+import time
+import functools
+from typing import Callable
+
+<span class="comment"># Structured logging (JSON format for log aggregation)</span>
+logging.basicConfig(format='{"time":"%(asctime)s","level":"%(levelname)s","msg":"%(message)s"}')
+logger = logging.getLogger(__name__)
+
+<span class="comment"># Retry decorator for transient failures (API rate limits, network blips)</span>
+def retry(max_attempts: int = 3, delay: float = 2.0, backoff: float = 2.0):
+    def decorator(func: Callable):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            attempt = 0
+            current_delay = delay
+            while attempt < max_attempts:
+                try:
+                    return func(*args, **kwargs)
+                except Exception as e:
+                    attempt += 1
+                    if attempt == max_attempts:
+                        logger.error(f"All {max_attempts} attempts failed: {e}")
+                        raise
+                    logger.warning(f"Attempt {attempt} failed: {e}. Retrying in {current_delay}s")
+                    time.sleep(current_delay)
+                    current_delay *= backoff
+        return wrapper
+    return decorator
+
+@retry(max_attempts=3, delay=1.0)
+def check_service_health(url: str) -> dict:
+    import requests
+    response = requests.get(url, timeout=5)
+    response.raise_for_status()
+    return response.json()</code></pre>
+
+      <h3>Python: Talking to AWS with boto3</h3>
+      <pre><code>import boto3
+from botocore.exceptions import ClientError
+
+def list_running_ec2_instances(region: str = "us-east-1") -> list[dict]:
+    ec2 = boto3.client("ec2", region_name=region)
+    instances = []
+    paginator = ec2.get_paginator("describe_instances")
+    for page in paginator.paginate(
+        Filters=[{"Name": "instance-state-name", "Values": ["running"]}]
+    ):
+        for reservation in page["Reservations"]:
+            for instance in reservation["Instances"]:
+                name = next(
+                    (t["Value"] for t in instance.get("Tags", []) if t["Key"] == "Name"),
+                    "unnamed"
+                )
+                instances.append({
+                    "id": instance["InstanceId"],
+                    "type": instance["InstanceType"],
+                    "name": name,
+                    "private_ip": instance.get("PrivateIpAddress"),
+                })
+    return instances</code></pre>
+      <div class="callout-warn"><p><strong>Pitfall:</strong> Never hardcode AWS credentials. Use IAM roles on EC2/Lambda, or AWS profiles locally. boto3 automatically picks up credentials from environment variables, <code>~/.aws/credentials</code>, or the instance metadata service.</p></div>
+
+      <h3>Python: Type Hints (3.12+ Style)</h3>
+      <pre><code><span class="comment"># Python 3.12 — use built-in generics, no need to import from typing</span>
+def scale_deployment(
+    namespace: str,
+    deployment: str,
+    replicas: int,
+    dry_run: bool = False,
+) -> dict[str, str | int]:
+    """
+    Scale a Kubernetes deployment.
+    Returns a status dict.
+    """
+    if replicas < 0:
+        raise ValueError(f"Replicas must be >= 0, got {replicas}")
+    result: dict[str, str | int] = {
+        "namespace": namespace,
+        "deployment": deployment,
+        "replicas": replicas,
+        "status": "dry-run" if dry_run else "applied",
+    }
+    return result</code></pre>
+
+      <h3>Go: Core Concepts for DevOps</h3>
+      <pre><code><span class="keyword">package</span> main
+
+<span class="keyword">import</span> (
+    <span class="string">"context"</span>
+    <span class="string">"fmt"</span>
+    <span class="string">"net/http"</span>
+    <span class="string">"sync"</span>
+    <span class="string">"time"</span>
+)
+
+<span class="comment">// Struct with methods — Go's approach to OOP</span>
+<span class="keyword">type</span> HealthChecker <span class="keyword">struct</span> {
+    Client  *http.Client
+    Timeout time.Duration
+}
+
+<span class="keyword">func</span> NewHealthChecker() *HealthChecker {
+    <span class="keyword">return</span> &HealthChecker{
+        Client:  &http.Client{Timeout: <span class="number">5</span> * time.Second},
+        Timeout: <span class="number">5</span> * time.Second,
+    }
+}
+
+<span class="comment">// Check multiple services concurrently using goroutines + WaitGroup</span>
+<span class="keyword">func</span> (h *HealthChecker) CheckAll(urls []<span class="keyword">string</span>) map[<span class="keyword">string</span>]<span class="keyword">bool</span> {
+    results := make(map[<span class="keyword">string</span>]<span class="keyword">bool</span>)
+    <span class="keyword">var</span> mu sync.Mutex
+    <span class="keyword">var</span> wg sync.WaitGroup
+
+    <span class="keyword">for</span> _, url := <span class="keyword">range</span> urls {
+        wg.Add(<span class="number">1</span>)
+        <span class="keyword">go func</span>(u <span class="keyword">string</span>) {
+            <span class="keyword">defer</span> wg.Done()
+            resp, err := h.Client.Get(u)
+            healthy := err == <span class="keyword">nil</span> && resp.StatusCode == <span class="number">200</span>
+            mu.Lock()
+            results[u] = healthy
+            mu.Unlock()
+        }(url)
+    }
+    wg.Wait()
+    <span class="keyword">return</span> results
+}</code></pre>
+
+      <h3>Go: Writing a Production CLI with Cobra</h3>
+      <pre><code><span class="comment">// cmd/root.go — using spf13/cobra (same framework as kubectl)</span>
+<span class="keyword">package</span> cmd
+
+<span class="keyword">import</span> (
+    <span class="string">"fmt"</span>
+    <span class="string">"github.com/spf13/cobra"</span>
+)
+
+<span class="keyword">var</span> rootCmd = &cobra.Command{
+    Use:   <span class="string">"devtool"</span>,
+    Short: <span class="string">"Internal DevOps CLI"</span>,
+}
+
+<span class="keyword">var</span> healthCmd = &cobra.Command{
+    Use:   <span class="string">"health [url]"</span>,
+    Short: <span class="string">"Check service health"</span>,
+    Args:  cobra.ExactArgs(<span class="number">1</span>),
+    Run: <span class="keyword">func</span>(cmd *cobra.Command, args []<span class="keyword">string</span>) {
+        fmt.Printf(<span class="string">"Checking: %s\n"</span>, args[<span class="number">0</span>])
+    },
+}
+
+<span class="keyword">func</span> init() {
+    rootCmd.AddCommand(healthCmd)
+}</code></pre>
+
+      <h3>Go: Building Tiny Docker Images</h3>
+      <pre><code><span class="comment"># Multi-stage: Build in Go image, ship in scratch (0MB base)</span>
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /healthcheck ./cmd/
+
+FROM scratch
+COPY --from=builder /healthcheck /healthcheck
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+ENTRYPOINT ["/healthcheck"]
+<span class="comment"># Final image size: ~5MB vs ~900MB for full Go image</span></code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 My Python script fails with dependency version conflicts</div>
+        <div class="cmd">uv venv .venv && source .venv/bin/activate</div> → <div class="cmd">uv pip install -r requirements.txt</div>
+        <div class="note">Always isolate. Never install to global Python.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 AWS boto3 call fails intermittently (throttling)</div>
+        <div class="cmd">Use the @retry decorator with exponential backoff</div>
+        <div class="note">AWS returns ThrottlingException — these are transient. Always retry with backoff.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I need to run 50 HTTP checks without waiting sequentially</div>
+        <div class="cmd">Python: asyncio + aiohttp</div> or <div class="cmd">Go: goroutines + sync.WaitGroup</div>
+        <div class="note">Sequential checks at 1s each = 50s. Concurrent = ~1s.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 My Go binary works locally but fails in Docker</div>
+        <div class="cmd">CGO_ENABLED=0 GOOS=linux go build</div>
+        <div class="note">CGO links against glibc — scratch/alpine images don't have it. Disable CGO for static builds.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 I need to parse a complex config file in Python</div>
+        <div class="cmd">import tomllib</div> (built-in Python 3.11+) for TOML, <div class="cmd">PyYAML</div> for YAML
+        <div class="note">Use Pydantic v2 to validate the parsed config with type safety.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Multi-Service Health Dashboard CLI</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Build a production-grade CLI tool that concurrently health-checks a list of services, outputs structured JSON/table results, retries on failure, and exits with the right status code for CI integration.</p>
+        <pre><code>health-checker/
+├── main.py (or main.go)
+├── checker.py / checker.go
+├── config.yaml
+├── requirements.txt / go.mod
+└── Dockerfile</code></pre>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Config file:</strong> Define a list of services in <code>config.yaml</code> with name, URL, and expected status code.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Concurrent checking:</strong> Hit all endpoints simultaneously. Python: use <code>asyncio</code>. Go: use goroutines.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Retry logic:</strong> If a service returns non-200, retry 3 times with exponential backoff before marking it down.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Output:</strong> Support <code>--format json</code> and <code>--format table</code> flags. JSON for CI, table for humans.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Exit codes:</strong> Exit 0 if all healthy, exit 1 if any service is down. This makes it usable in CI pipelines.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Dockerize:</strong> Build a multi-stage Dockerfile. Python: use <code>python:3.12-slim</code>. Go: use scratch. Verify final image size.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Run the tool against 5 real public APIs. Kill one with a bad URL. Confirm it retries, marks it DOWN, and exits with code 1. Pipe JSON output to <code>jq</code> to confirm structure.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t3', icon:'🐧', short:'Linux & OS Fundamentals',
+    title:'3. Linux & OS Fundamentals',
+    subtitle:'The kernel primitives that make containers and cloud possible.',
+    background:`Linux is not just the OS on your servers — it is the architectural foundation of containers, Kubernetes, serverless, and every cloud provider's compute layer. Containers are not magic; they are Linux namespaces and cgroups with a filesystem layer on top. When a pod in Kubernetes gets OOMKilled, it's the Linux kernel's OOM killer making that decision. When you tune Nginx for 100k concurrent connections, you're tuning Linux kernel parameters. Every layer of DevOps eventually resolves to a Linux system call. Engineers who understand these primitives debug faster, design better, and rarely get surprised.`,
+    concept:`
+      <h3>Linux Namespaces — The Foundation of Containers</h3>
+      <p>Namespaces are the Linux kernel feature that provides isolation. Each namespace type isolates a different resource. When you run <code>docker run</code>, Docker creates a new set of namespaces for that container.</p>
+      <ul>
+        <li><strong>PID namespace:</strong> Process isolation. PID 1 inside a container is just a regular process from the host's perspective.</li>
+        <li><strong>Net namespace:</strong> Network isolation. Each container gets its own network interfaces, routing tables, and iptables rules.</li>
+        <li><strong>Mnt namespace:</strong> Filesystem isolation. Container sees only its own mount points.</li>
+        <li><strong>UTS namespace:</strong> Hostname isolation. Each container can have its own hostname.</li>
+        <li><strong>User namespace:</strong> UID/GID mapping. Container root (UID 0) maps to an unprivileged host user.</li>
+        <li><strong>Cgroup namespace:</strong> Control group visibility isolation.</li>
+      </ul>
+      <pre><code><span class="comment"># See namespaces of a running process (e.g., a container)</span>
+ls -la /proc/$(docker inspect --format='{{.State.Pid}}' my-container)/ns/
+
+<span class="comment"># Create a new namespace manually (what Docker does under the hood)</span>
+sudo unshare --pid --fork --mount-proc bash
+<span class="comment"># Now you're in an isolated PID namespace. ps shows only your processes.</span></code></pre>
+
+      <h3>cgroups — Resource Limits for Containers</h3>
+      <p>Control Groups (cgroups) limit how much CPU, memory, and I/O a process group can use. Kubernetes resource requests/limits directly map to cgroup configurations.</p>
+      <pre><code><span class="comment"># Check cgroup limits for a Docker container</span>
+docker inspect my-container | grep -i memory
+<span class="comment"># Or look directly at the cgroup filesystem (cgroups v2)</span>
+cat /sys/fs/cgroup/system.slice/docker-$(docker inspect --format='{{.Id}}' my-container).scope/memory.max</code></pre>
+      <div class="callout-info"><p><strong>Kubernetes Connection:</strong> When you set <code>resources.limits.memory: 512Mi</code> in a Pod spec, Kubernetes translates this into a cgroup memory limit. When the process exceeds it, the kernel OOM killer terminates the container — this is what OOMKilled means in <code>kubectl describe pod</code>.</p></div>
+
+      <h3>systemd — The Service Manager</h3>
+      <p>systemd is PID 1 on virtually every modern Linux distribution. It manages services, mounts, timers (replacements for cron), and handles dependency ordering on boot.</p>
+    `,
+    deepdive:`
+      <h3>File Permissions & Ownership — Production Patterns</h3>
+      <pre><code><span class="comment"># Octal notation breakdown: rwxr-xr-x = 755</span>
+<span class="comment"># Owner: 7 (rwx), Group: 5 (r-x), Others: 5 (r-x)</span>
+
+<span class="comment"># Set ownership for Nginx webroot</span>
+chown -R nginx:nginx /var/www/html
+chmod -R 755 /var/www/html
+
+<span class="comment"># SetUID bit — program runs as owner, not caller (dangerous, use sparingly)</span>
+chmod u+s /usr/bin/passwd
+
+<span class="comment"># Sticky bit on shared directories (only owner can delete their files)</span>
+chmod +t /tmp
+
+<span class="comment"># ACLs — more granular than traditional permissions</span>
+setfacl -m u:deploy-user:rx /etc/nginx/conf.d/
+getfacl /etc/nginx/conf.d/</code></pre>
+
+      <h3>Process Management & systemd Deep Dive</h3>
+      <pre><code><span class="comment"># Essential systemctl commands</span>
+systemctl status nginx          <span class="comment"># detailed status + recent logs</span>
+systemctl enable --now nginx    <span class="comment"># enable on boot AND start now</span>
+systemctl daemon-reload         <span class="comment"># reload after editing unit files</span>
+systemctl list-units --failed   <span class="comment"># see what's broken</span>
+
+<span class="comment"># Journal (systemd's logging system)</span>
+journalctl -u nginx -f          <span class="comment"># follow nginx logs</span>
+journalctl -u nginx --since "1 hour ago"
+journalctl -p err -b            <span class="comment"># errors since last boot</span></code></pre>
+      <pre><code><span class="comment"># Writing a custom systemd unit file</span>
+<span class="comment"># /etc/systemd/system/my-api.service</span>
+[Unit]
+Description=My Internal API Service
+After=network.target
+
+[Service]
+Type=simple
+User=appuser
+WorkingDirectory=/opt/my-api
+ExecStart=/opt/my-api/bin/server --port 8080
+Restart=on-failure
+RestartSec=5s
+<span class="comment"># Security hardening</span>
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+      <h3>Networking Fundamentals</h3>
+      <pre><code><span class="comment"># ip command (replaces deprecated ifconfig/route)</span>
+ip addr show                    <span class="comment"># list all interfaces and IPs</span>
+ip route show                   <span class="comment"># routing table</span>
+ip link set eth0 up             <span class="comment"># bring interface up</span>
+
+<span class="comment"># ss (replaces netstat — much faster)</span>
+ss -tlnp                        <span class="comment"># listening TCP ports with process names</span>
+ss -s                           <span class="comment"># summary statistics</span>
+
+<span class="comment"># Packet tracing</span>
+tcpdump -i eth0 port 80 -n      <span class="comment"># capture HTTP traffic</span>
+tcpdump -i any -w capture.pcap  <span class="comment"># write to file for Wireshark analysis</span></code></pre>
+
+      <h3>Performance Tuning & Kernel Parameters</h3>
+      <pre><code><span class="comment"># /etc/sysctl.conf — persistent kernel parameter tuning</span>
+
+<span class="comment"># Increase max open files (critical for high-traffic Nginx)</span>
+fs.file-max = 2097152
+
+<span class="comment"># Network performance tuning</span>
+net.core.somaxconn = 65535          <span class="comment"># max connection backlog queue</span>
+net.ipv4.tcp_max_syn_backlog = 65535
+net.core.netdev_max_backlog = 65536
+net.ipv4.tcp_fin_timeout = 30       <span class="comment"># reduce TIME_WAIT state duration</span>
+
+<span class="comment"># Virtual memory (critical for Redis, Elasticsearch)</span>
+vm.overcommit_memory = 1            <span class="comment"># allow Redis fork without OOM</span>
+vm.swappiness = 10                  <span class="comment"># prefer RAM over swap</span>
+
+<span class="comment"># Apply without reboot</span>
+sysctl -p /etc/sysctl.conf</code></pre>
+
+      <h3>Disk & I/O Analysis</h3>
+      <pre><code><span class="comment"># Identify disk hogs</span>
+du -sh /* 2>/dev/null | sort -rh | head -20
+
+<span class="comment"># Monitor I/O in real time</span>
+iostat -xz 1                    <span class="comment"># extended stats, hide idle, every 1s</span>
+iotop -o                        <span class="comment"># processes with active I/O (like top for disk)</span>
+
+<span class="comment"># Check inode exhaustion (can fill disk without using space)</span>
+df -i
+
+<span class="comment"># Find files modified in the last 10 minutes (useful post-incident)</span>
+find /etc -mmin -10 -type f</code></pre>
+
+      <h3>Bash Scripting for DevOps — Production Patterns</h3>
+      <pre><code>#!/bin/bash
+<span class="comment"># Always use these safety flags at the top of production scripts</span>
+set -euo pipefail
+<span class="comment"># -e: exit on any error</span>
+<span class="comment"># -u: treat unset variables as errors</span>
+<span class="comment"># -o pipefail: pipe fails if any command in pipe fails</span>
+
+<span class="comment"># Logging function</span>
+log() { echo "[$(date '+%Y-%m-%dT%H:%M:%S')] $*" >&2; }
+die() { log "ERROR: $*"; exit 1; }
+
+<span class="comment"># Check for required tools before running</span>
+for cmd in docker kubectl jq; do
+  command -v "$cmd" &>/dev/null || die "$cmd is not installed"
+done
+
+<span class="comment"># Safe temp directory cleanup</span>
+TMPDIR=$(mktemp -d)
+trap "rm -rf $TMPDIR" EXIT   <span class="comment"># always cleanup on exit, even on error</span>
+
+<span class="comment"># Parse arguments properly</span>
+NAMESPACE="default"
+DRY_RUN=false
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -n|--namespace) NAMESPACE="$2"; shift 2 ;;
+    --dry-run) DRY_RUN=true; shift ;;
+    *) die "Unknown argument: $1" ;;
+  esac
+done</code></pre>
+
+      <h3>eBPF — Modern Linux Observability (2026)</h3>
+      <p>eBPF (extended Berkeley Packet Filter) allows running sandboxed programs inside the Linux kernel without modifying kernel source or loading kernel modules. Tools like Cilium (networking), Falco (security), and Pixie (observability) are all eBPF-based.</p>
+      <pre><code><span class="comment"># bpftrace — high-level eBPF scripting</span>
+<span class="comment"># Trace all new process executions system-wide</span>
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_execve { printf("%s\n", str(args->filename)); }'
+
+<span class="comment"># Count syscalls per second by program</span>
+sudo bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); } interval:s:1 { print(@); clear(@); }'</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Server is slow — diagnose the bottleneck</div>
+        <div class="cmd">top</div> → CPU/Memory → <div class="cmd">iostat -xz 1</div> → Disk I/O → <div class="cmd">ss -tlnp</div> → Network
+        <div class="note">Load average > number of CPUs = CPU bound. %iowait high = disk bound.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Disk is 100% full but df -h shows space</div>
+        <div class="cmd">df -i</div> → check inode exhaustion
+        <div class="cmd">find /tmp -type f | wc -l</div> → too many small files
+        <div class="watchout">⚠ Inodes can exhaust before disk space. Logs directory is common culprit.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 A process won't stop with kill</div>
+        <div class="cmd">kill -9 &lt;PID&gt;</div> → SIGKILL (uncatchable)
+        <div class="watchout">⚠ SIGKILL skips cleanup. Use SIGTERM (kill -15) first and wait a few seconds.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 systemd service keeps restarting — find why</div>
+        <div class="cmd">journalctl -u myservice -n 100 --no-pager</div>
+        <div class="cmd">systemctl status myservice</div>
+        <div class="note">Look for "code=killed, signal=KILL" → OOM. "code=exited, status=1" → application error.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Port is already in use</div>
+        <div class="cmd">ss -tlnp | grep :8080</div> → find the PID →
+        <div class="cmd">kill &lt;PID&gt;</div> or change your app port
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Schedule a recurring task</div>
+        <div class="cmd">crontab -e</div> → <code>*/5 * * * * /opt/scripts/check.sh</code>
+        <div class="note">For systemd-managed systems, prefer systemd timers — better logging and dependency management.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Production Server Hardening & Monitoring Script</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Write a bash script that audits and hardens a fresh Linux server, sets up a systemd service, and creates a cron-based log rotation system.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>System audit:</strong> Script checks CPU, memory, disk, inode usage, open ports, and failed systemd services. Outputs a JSON health report.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Hardening:</strong> Disable root SSH login, enforce key-based auth, set kernel parameters for network performance via <code>sysctl</code>, and configure <code>ulimit</code> for max open files.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Deploy a service:</strong> Write a Python HTTP server, create a systemd unit file for it with security hardening flags (NoNewPrivileges, PrivateTmp), enable and start it.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Log rotation:</strong> Configure <code>logrotate</code> for your service's log file. Schedule a disk cleanup script with a systemd timer (not cron) that fires daily.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Namespace exploration:</strong> Use <code>unshare</code> to manually create an isolated PID namespace. Observe that <code>ps aux</code> inside shows only your process, proving container isolation.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Reboot the server. Verify your service auto-starts via systemd. Confirm kernel parameters persist. Run the audit script again and compare the before/after JSON.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t4', icon:'🌐', short:'Networking & Security',
+    title:'4. Networking & Security',
+    subtitle:'Protocols, Zero Trust, and traffic engineering.',
+    background:`Every request that hits your service travels through layers of networking infrastructure before your code ever runs. DNS resolves names, TLS encrypts the tunnel, load balancers distribute traffic, firewalls filter packets. When your service is slow, when your deployment fails health checks, when your certificate expires at 3am — you're debugging networking. In 2026, Zero Trust has replaced perimeter security as the default model, HTTP/3 and QUIC are production-standard, and service mesh (mTLS between every pod) is the baseline security expectation in regulated environments.`,
+    concept:`
+      <h3>The OSI Model — Why It Still Matters</h3>
+      <p>DevOps engineers work across multiple OSI layers daily. Knowing which layer a problem lives at determines which tool you use to diagnose it.</p>
+      <ul>
+        <li><strong>Layer 3 (Network):</strong> IP routing, VPCs, subnets, security groups. Tools: <code>ip route</code>, <code>traceroute</code>.</li>
+        <li><strong>Layer 4 (Transport):</strong> TCP/UDP ports, connection state, load balancing by IP:Port. Tools: <code>ss</code>, <code>tcpdump</code>.</li>
+        <li><strong>Layer 7 (Application):</strong> HTTP, gRPC, DNS, TLS. Tools: <code>curl</code>, <code>openssl</code>, Nginx, service meshes.</li>
+      </ul>
+
+      <h3>DNS — The Internet's Phonebook</h3>
+      <p>DNS translates human-readable names to IP addresses. For DevOps, understanding DNS record types and TTLs is critical for zero-downtime deployments.</p>
+      <ul>
+        <li><strong>A Record:</strong> Name → IPv4 address</li>
+        <li><strong>AAAA Record:</strong> Name → IPv6 address</li>
+        <li><strong>CNAME:</strong> Name → another name (alias). Cannot be at zone apex.</li>
+        <li><strong>MX:</strong> Mail exchange servers</li>
+        <li><strong>TXT:</strong> Arbitrary text — used for SPF, DKIM, domain verification</li>
+        <li><strong>SRV:</strong> Service discovery — Kubernetes uses this internally</li>
+      </ul>
+      <div class="callout-warn"><p><strong>Pitfall — TTL During Migrations:</strong> Lower your DNS TTL to 60 seconds 24-48 hours before a migration. High TTLs (86400s = 24 hours) mean users cache stale IPs for a full day after your cutover.</p></div>
+
+      <h3>Zero Trust Security Model</h3>
+      <p>Traditional perimeter security assumed: "If you're inside the network, you're trusted." Zero Trust assumes: "Never trust, always verify." Every request — even internal ones — must be authenticated, authorized, and encrypted.</p>
+      <ul>
+        <li>Verify identity for every request (mTLS between services)</li>
+        <li>Least-privilege access (RBAC, short-lived credentials)</li>
+        <li>Assume breach — segment everything, log everything</li>
+        <li>No implicit trust from network location</li>
+      </ul>
+    `,
+    deepdive:`
+      <h3>TLS — What Actually Happens in the Handshake</h3>
+      <pre><code><span class="comment"># Inspect TLS certificate details</span>
+openssl s_client -connect api.example.com:443 -servername api.example.com 2>/dev/null \
+  | openssl x509 -noout -dates -subject -issuer
+
+<span class="comment"># Check certificate expiry (automate this in monitoring!)</span>
+openssl s_client -connect api.example.com:443 2>/dev/null \
+  | openssl x509 -noout -enddate
+
+<span class="comment"># Test TLS configuration quality (run from server)</span>
+curl -vI https://api.example.com 2>&1 | grep -E "SSL|TLS|cipher"
+
+<span class="comment"># Generate self-signed cert for internal services</span>
+openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem \
+  -sha256 -days 365 -nodes \
+  -subj "/CN=internal.myapp.com"</code></pre>
+
+      <h3>Nginx — Advanced Configuration</h3>
+      <pre><code><span class="comment"># /etc/nginx/nginx.conf — Production-grade config</span>
+worker_processes auto;              <span class="comment"># match CPU cores</span>
+worker_rlimit_nofile 65535;         <span class="comment"># max open files per worker</span>
+
+events {
+    worker_connections 4096;        <span class="comment"># per worker, total = workers * connections</span>
+    use epoll;                      <span class="comment"># Linux epoll is most efficient</span>
+    multi_accept on;
+}
+
+http {
+    <span class="comment"># Connection efficiency</span>
+    keepalive_timeout 65;
+    keepalive_requests 1000;
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+
+    <span class="comment"># Rate limiting zone (shared memory)</span>
+    limit_req_zone $binary_remote_addr zone=api_limit:10m rate=100r/m;
+
+    <span class="comment"># Upstream pool for load balancing</span>
+    upstream backend {
+        least_conn;                 <span class="comment"># route to server with fewest connections</span>
+        server 10.0.1.1:8080 weight=3;
+        server 10.0.1.2:8080 weight=1;
+        server 10.0.1.3:8080 backup; <span class="comment"># only used when others fail</span>
+        keepalive 32;               <span class="comment"># reuse backend connections</span>
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name api.example.com;
+
+        ssl_certificate     /etc/ssl/certs/api.crt;
+        ssl_certificate_key /etc/ssl/private/api.key;
+        ssl_protocols       TLSv1.2 TLSv1.3;
+        ssl_ciphers         ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
+        ssl_session_cache   shared:SSL:10m;
+
+        <span class="comment"># Security headers</span>
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Frame-Options DENY always;
+        add_header X-Content-Type-Options nosniff always;
+
+        location /api/ {
+            limit_req zone=api_limit burst=20 nodelay;
+            proxy_pass http://backend;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+
+            <span class="comment"># Timeouts</span>
+            proxy_connect_timeout 5s;
+            proxy_read_timeout 60s;
+        }
+    }
+}</code></pre>
+
+      <h3>HTTP/3 & QUIC (2026 Standard)</h3>
+      <p>HTTP/3 runs over QUIC (UDP-based), eliminating TCP's head-of-line blocking. It's now widely supported and used by major CDNs.</p>
+      <pre><code><span class="comment"># Enable HTTP/3 in Nginx (requires nginx 1.25+ with quic support)</span>
+server {
+    listen 443 quic reuseport;   <span class="comment"># QUIC on UDP 443</span>
+    listen 443 ssl;              <span class="comment"># fallback TCP</span>
+    http3 on;
+    add_header Alt-Svc 'h3=":443"; ma=86400'; <span class="comment"># advertise HTTP/3 to clients</span>
+}
+
+<span class="comment"># Test HTTP/3 with curl</span>
+curl --http3 https://api.example.com/health</code></pre>
+
+      <h3>iptables & nftables — Firewall Management</h3>
+      <pre><code><span class="comment"># nftables (modern replacement for iptables)</span>
+<span class="comment"># /etc/nftables.conf</span>
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        iif lo accept                       <span class="comment"># allow loopback</span>
+        ct state established,related accept  <span class="comment"># allow established connections</span>
+        tcp dport 22 accept                  <span class="comment"># SSH</span>
+        tcp dport { 80, 443 } accept         <span class="comment"># HTTP/HTTPS</span>
+        icmp type echo-request accept        <span class="comment"># ping</span>
+    }
+    chain forward { type filter hook forward priority 0; policy drop; }
+    chain output  { type filter hook output  priority 0; policy accept; }
+}</code></pre>
+
+      <h3>SSH Hardening — Production Configuration</h3>
+      <pre><code><span class="comment"># /etc/ssh/sshd_config — hardened production settings</span>
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+MaxAuthTries 3
+LoginGraceTime 30s
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowUsers deploy-user admin-user     <span class="comment"># explicit allowlist</span>
+AllowTcpForwarding no                 <span class="comment"># disable unless needed</span>
+X11Forwarding no</code></pre>
+
+      <h3>mTLS Between Services — Zero Trust Implementation</h3>
+      <pre><code><span class="comment"># Generate a CA, then sign service certificates</span>
+<span class="comment"># Create CA private key and self-signed certificate</span>
+openssl genrsa -out ca.key 4096
+openssl req -new -x509 -days 3650 -key ca.key -out ca.crt -subj "/CN=Internal CA"
+
+<span class="comment"># Create service certificate signing request</span>
+openssl genrsa -out service-a.key 2048
+openssl req -new -key service-a.key -out service-a.csr -subj "/CN=service-a.internal"
+
+<span class="comment"># CA signs the service certificate</span>
+openssl x509 -req -days 365 -in service-a.csr -CA ca.crt -CAkey ca.key \
+  -CAcreateserial -out service-a.crt
+
+<span class="comment"># Both services now verify each other's certificates against the same CA</span>
+<span class="comment"># Istio/Linkerd automates this entire process at Kubernetes scale</span></code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 DNS change not propagating — users still hitting old IP</div>
+        <div class="cmd">dig +short api.example.com @8.8.8.8</div> vs <div class="cmd">dig +short api.example.com @1.1.1.1</div>
+        <div class="note">Check TTL: <code>dig api.example.com | grep TTL</code>. High TTL = long cache. Flush local: <code>sudo systemd-resolve --flush-caches</code></div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 SSL certificate expired in production</div>
+        <div class="cmd">certbot renew --force-renewal</div> → <div class="cmd">systemctl reload nginx</div>
+        <div class="note">Set up auto-renewal: <code>certbot renew</code> in a daily cron/systemd timer. Monitor expiry in your alerting system.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Service is unreachable — is it the firewall or the app?</div>
+        <div class="cmd">curl -v http://localhost:8080/health</div> (local, bypasses firewall) → if ok, check <div class="cmd">nft list ruleset</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Nginx returns 502 Bad Gateway</div>
+        <div class="cmd">systemctl status myapp</div> → is app running? → <div class="cmd">journalctl -u nginx -n 50</div> → check upstream connection refused
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I need to test a TLS config before deploying</div>
+        <div class="cmd">nginx -t</div> → syntax check → <div class="cmd">openssl s_client -connect localhost:443</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Zero Trust Reverse Proxy Stack</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Build an Nginx reverse proxy with TLS termination, mTLS to backend, rate limiting, and security headers — running on two Docker containers.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>PKI Setup:</strong> Create a local CA. Issue a certificate for Nginx (frontend) and a client certificate for your backend service.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Backend service:</strong> Simple Python Flask app that requires a valid client certificate and returns JSON health data.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Nginx config:</strong> TLS termination, mTLS to backend, rate limiting (10 req/min), all security headers, HTTP/2 enabled.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Docker Compose:</strong> Wire both containers together on an internal network. Nginx is the only container with a published port.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Test:</strong> Confirm rate limiting triggers, confirm a request without a client cert gets rejected, confirm security headers appear in response.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> <code>curl -v https://localhost/api/health</code> should return 200. Without the client cert, backend should return 400. After 10 requests, Nginx should return 429.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t5', icon:'🐳', short:'Containers (Docker)',
+    title:'5. Containers & Docker',
+    subtitle:'Packaging software so it runs the same everywhere.',
+    background:`Before containers, deploying software meant managing different OS versions, conflicting library dependencies, and the eternal "it works on my machine" problem. Containers solve this by packaging an application with everything it needs into a single portable unit. Docker made containers mainstream, but the real innovation was standardizing the OCI (Open Container Initiative) image format and runtime spec — meaning any compliant runtime (Docker, Podman, containerd, cri-o) can run the same image. In 2026, Docker Desktop has largely been replaced by Podman Desktop in enterprise environments (no daemon, rootless by default), but Docker knowledge transfers directly.`,
+    concept:`
+      <h3>What a Container Actually Is</h3>
+      <p>A container is not a virtual machine. A VM virtualizes hardware and runs a complete OS. A container is just a process running on the host OS with Linux namespaces providing isolation and cgroups providing resource limits.</p>
+      <p>A Docker image is a read-only layered filesystem. Each instruction in a Dockerfile creates a new layer. When you run a container, Docker adds a thin writable layer on top. This is why containers start instantly — there's no OS to boot.</p>
+      <pre><code><span class="comment"># See the layers in an image</span>
+docker history nginx:alpine
+
+<span class="comment"># Inspect image filesystem layers</span>
+docker inspect nginx:alpine | jq '.[0].RootFS'
+
+<span class="comment"># Dive tool — interactive layer explorer</span>
+dive nginx:alpine</code></pre>
+
+      <h3>OCI Standards & Container Runtimes</h3>
+      <ul>
+        <li><strong>OCI Image Spec:</strong> Defines the format of container images (layers + config)</li>
+        <li><strong>OCI Runtime Spec:</strong> Defines how to run a container (runc is the reference implementation)</li>
+        <li><strong>containerd:</strong> The industry-standard container runtime used by Kubernetes</li>
+        <li><strong>Podman:</strong> Daemonless, rootless Docker-compatible alternative</li>
+      </ul>
+      <div class="callout-info"><p><strong>2026 Shift:</strong> Docker Compose v1 (the Python binary, <code>docker-compose</code>) is fully deprecated and removed. Only Docker Compose v2 (<code>docker compose</code>, the Go plugin) is supported. All your compose commands drop the hyphen.</p></div>
+    `,
+    deepdive:`
+      <h3>Writing Production Dockerfiles</h3>
+      <p>Most Dockerfiles in the wild are insecure and bloated. A production Dockerfile is minimal, layered efficiently, and runs as a non-root user.</p>
+      <pre><code><span class="comment"># Bad Dockerfile (what most tutorials show)</span>
+FROM ubuntu:latest
+RUN apt-get update && apt-get install -y python3 pip
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["python3", "app.py"]
+<span class="comment"># Problems: huge image, runs as root, no layer caching, latest tag</span></code></pre>
+      <pre><code><span class="comment"># Production Dockerfile — Python API</span>
+FROM python:3.12-slim AS base
+
+<span class="comment"># Install security updates</span>
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
+<span class="comment"># Create non-root user</span>
+RUN groupadd --gid 1001 appuser && useradd --uid 1001 --gid 1001 -m appuser
+
+WORKDIR /app
+
+<span class="comment"># Copy dependency files FIRST (layer cache optimization)</span>
+<span class="comment"># This layer only rebuilds when requirements change, not on every code change</span>
+COPY --chown=appuser:appuser requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+<span class="comment"># Copy application code last</span>
+COPY --chown=appuser:appuser src/ ./src/
+
+USER appuser
+
+<span class="comment"># Document the port (documentation, not enforcement)</span>
+EXPOSE 8080
+
+<span class="comment"># Healthcheck so Docker/K8s knows when app is ready</span>
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+<span class="comment"># Use exec form (no shell, receives signals properly)</span>
+CMD ["python3", "-m", "uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8080"]</code></pre>
+
+      <h3>Multi-Stage Builds</h3>
+      <pre><code><span class="comment"># Multi-stage: Build environment never ships to production</span>
+FROM node:20-alpine AS builder
+WORKDIR /build
+COPY package*.json ./
+RUN npm ci                          <span class="comment"># ci is faster and more reliable than install</span>
+COPY . .
+RUN npm run build                   <span class="comment"># produces /build/dist/</span>
+
+FROM nginx:alpine AS production
+<span class="comment"># Only copy the built artifacts — no node_modules, no source code</span>
+COPY --from=builder /build/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/nginx.conf
+EXPOSE 80
+<span class="comment"># Result: ~25MB image vs ~800MB with node_modules</span></code></pre>
+
+      <h3>Docker Compose v2 — Production Patterns</h3>
+      <pre><code><span class="comment"># docker-compose.yml</span>
+services:
+  api:
+    build:
+      context: .
+      target: production          <span class="comment"># build only up to the 'production' stage</span>
+    image: myapp/api:\${VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=\${DATABASE_URL}  <span class="comment"># from .env file, never hardcode</span>
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy  <span class="comment"># wait for DB healthcheck to pass</span>
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt</code></pre>
+
+      <h3>Docker Security — Image Scanning</h3>
+      <pre><code><span class="comment"># Scan for vulnerabilities with Trivy (industry standard)</span>
+trivy image myapp/api:latest
+
+<span class="comment"># Fail CI if critical vulnerabilities found</span>
+trivy image --exit-code 1 --severity CRITICAL myapp/api:latest
+
+<span class="comment"># Check what user a container runs as</span>
+docker inspect myapp/api:latest | jq '.[0].Config.User'
+
+<span class="comment"># Run container with read-only filesystem (security best practice)</span>
+docker run --read-only --tmpfs /tmp myapp/api:latest</code></pre>
+
+      <h3>Podman — The 2026 Enterprise Alternative</h3>
+      <pre><code><span class="comment"># Podman is drop-in compatible with Docker commands</span>
+<span class="comment"># But: no daemon, rootless by default, uses crun runtime</span>
+
+<span class="comment"># Most Docker commands work identically</span>
+podman build -t myapp .
+podman run -d --name api myapp
+podman compose up -d             <span class="comment"># same as docker compose</span>
+
+<span class="comment"># Rootless containers (no sudo needed, more secure)</span>
+podman run --user 1000:1000 myapp
+
+<span class="comment"># Generate Kubernetes YAML from running containers</span>
+podman generate kube my-container > deployment.yaml</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Docker image is huge — reduce its size</div>
+        <div class="cmd">docker history myimage</div> → identify fat layers → use multi-stage build → switch to alpine/slim base
+        <div class="note">Each RUN command is a layer. Chain commands with && and clean up in the same RUN step.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Container exits immediately after docker run</div>
+        <div class="cmd">docker logs &lt;container-id&gt;</div> → check the error → <div class="cmd">docker run -it myimage sh</div> to debug interactively
+        <div class="watchout">⚠ CMD ["sh"] in a non-interactive run exits immediately. Ensure your app runs in foreground.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Changes to Dockerfile not reflected after build</div>
+        <div class="cmd">docker build --no-cache -t myimage .</div>
+        <div class="note">Or change an early layer to bust the cache selectively.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Container can't connect to another container</div>
+        <div class="cmd">docker network ls</div> → <div class="cmd">docker inspect &lt;network&gt;</div> → ensure both containers on same network → use container name as hostname
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 My app reads secrets from env but they're not set</div>
+        <div class="cmd">docker run --env-file .env myimage</div> or use Docker secrets → never bake secrets into image
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Disk filling up with old images/containers</div>
+        <div class="cmd">docker system prune -af --volumes</div>
+        <div class="watchout">⚠ --volumes flag removes all unused volumes. Check before running in production.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Secure Multi-Container Application</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Build a FastAPI backend + PostgreSQL + Nginx reverse proxy stack using Docker Compose v2 with secrets management, health checks, and image scanning.</p>
+        <pre><code>docker-project/
+├── api/
+│   ├── Dockerfile          (multi-stage, non-root user)
+│   ├── src/main.py
+│   └── requirements.txt
+├── nginx/
+│   └── nginx.conf
+├── secrets/
+│   └── db_password.txt
+├── docker-compose.yml
+└── .env</code></pre>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>API:</strong> FastAPI app with <code>/health</code> and <code>/users</code> endpoints backed by PostgreSQL.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Dockerfile:</strong> Multi-stage, python:3.12-slim base, non-root user, HEALTHCHECK instruction, exec-form CMD.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Compose:</strong> API waits for DB healthcheck. DB password via Docker secrets (not env var). Resource limits on all services.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Nginx:</strong> Reverse proxy on port 80 → API on port 8080. Only Nginx port is published to host.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Security scan:</strong> Run Trivy against your built image. Fix any HIGH/CRITICAL vulnerabilities.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Verify:</strong> Stop the DB container. Observe API health endpoint return 503. Start DB again, observe recovery.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Final image size under 100MB. Trivy returns no CRITICAL issues. All containers start with <code>docker compose up -d</code> in correct dependency order.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t6', icon:'☸️', short:'Kubernetes',
+    title:'6. Container Orchestration (Kubernetes)',
+    subtitle:'Running containers at scale, with self-healing and zero-downtime.',
+    background:`Once you have more than a handful of containers, you need something to manage where they run, restart them when they crash, route traffic to them, and scale them up and down. That something is Kubernetes. It has won the container orchestration war decisively — AWS EKS, Google GKE, and Azure AKS are all managed Kubernetes. In 2026, Kubernetes 1.30+ has introduced Gateway API as the stable replacement for Ingress, native sidecar containers, and continued maturation of the operator pattern. Every cloud-native company runs Kubernetes in production, and understanding it at the architecture level (not just <code>kubectl apply</code>) is non-negotiable for senior DevOps roles.`,
+    concept:`
+      <h3>Kubernetes Architecture</h3>
+      <p>A Kubernetes cluster has two types of nodes:</p>
+      <ul>
+        <li><strong>Control Plane (master):</strong> Manages the cluster state. Components: kube-apiserver (REST gateway), etcd (distributed state store), kube-scheduler (decides which node runs each pod), kube-controller-manager (runs control loops), cloud-controller-manager.</li>
+        <li><strong>Worker Nodes:</strong> Run your workloads. Components: kubelet (agent that talks to control plane), kube-proxy (manages iptables/ebpf networking rules), container runtime (containerd).</li>
+      </ul>
+      <div class="callout-info"><p><strong>Key Insight:</strong> Kubernetes is a <strong>reconciliation loop</strong>. You declare desired state (YAML). Control loops constantly compare desired state to actual state and take action to converge them. This is why Kubernetes is "self-healing" — if a pod crashes, the ReplicaSet controller detects the actual count is below desired and creates a new pod.</p></div>
+
+      <h3>Core Resources You Must Know</h3>
+      <ul>
+        <li><strong>Pod:</strong> Smallest deployable unit. One or more containers sharing network and storage.</li>
+        <li><strong>Deployment:</strong> Manages ReplicaSets. Handles rolling updates and rollbacks.</li>
+        <li><strong>Service:</strong> Stable network endpoint for a set of pods. ClusterIP, NodePort, LoadBalancer types.</li>
+        <li><strong>ConfigMap:</strong> Non-sensitive configuration data as key-value pairs.</li>
+        <li><strong>Secret:</strong> Base64-encoded sensitive data (use external secret managers in production).</li>
+        <li><strong>Ingress / Gateway API:</strong> L7 routing rules for external traffic.</li>
+        <li><strong>PersistentVolumeClaim:</strong> Request for storage from a StorageClass.</li>
+        <li><strong>HorizontalPodAutoscaler:</strong> Auto-scales pod count based on CPU/custom metrics.</li>
+      </ul>
+    `,
+    deepdive:`
+      <h3>Production Deployment YAML</h3>
+      <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deployment
+  namespace: production
+  labels:
+    app: api
+    version: "2.1.0"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1          <span class="comment"># max pods above desired during update</span>
+      maxUnavailable: 0    <span class="comment"># zero-downtime: never go below desired</span>
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      <span class="comment"># Spread pods across nodes for resilience</span>
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: api
+      containers:
+      - name: api
+        image: myapp/api:2.1.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:          <span class="comment"># used for scheduling decisions</span>
+            memory: "128Mi"
+            cpu: "100m"
+          limits:            <span class="comment"># enforced by cgroups</span>
+            memory: "512Mi"
+            cpu: "500m"
+        readinessProbe:      <span class="comment"># traffic only sent when ready</span>
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:       <span class="comment"># container restarted if failing</span>
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: app-secrets
+              key: database-url
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: log-level
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        readOnlyRootFilesystem: true</code></pre>
+
+      <h3>Services & DNS</h3>
+      <pre><code><span class="comment"># ClusterIP Service (internal only)</span>
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-service
+  namespace: production
+spec:
+  selector:
+    app: api
+  ports:
+  - port: 80
+    targetPort: 8080
+  type: ClusterIP
+<span class="comment"># DNS: api-service.production.svc.cluster.local</span>
+
+<span class="comment"># Headless Service (for StatefulSets — direct pod DNS)</span>
+spec:
+  clusterIP: None    <span class="comment"># each pod gets its own DNS: pod-0.svc.namespace.svc.cluster.local</span></code></pre>
+
+      <h3>Gateway API (Kubernetes 1.30+ — Replaces Ingress)</h3>
+      <pre><code><span class="comment"># Gateway API is more expressive than Ingress</span>
+<span class="comment"># Separates concerns: Infra team manages Gateway, Dev team manages Routes</span>
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: api-route
+  namespace: production
+spec:
+  parentRefs:
+  - name: main-gateway
+    namespace: infra
+  hostnames:
+  - "api.example.com"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /v2/
+    backendRefs:
+    - name: api-v2-service
+      port: 80
+      weight: 90
+    - name: api-v1-service      <span class="comment"># canary: 10% to old version</span>
+      port: 80
+      weight: 10</code></pre>
+
+      <h3>Kubernetes RBAC</h3>
+      <pre><code><span class="comment"># Role: permissions within a namespace</span>
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: production
+rules:
+- apiGroups: [""]
+  resources: ["pods", "pods/logs"]
+  verbs: ["get", "list", "watch"]
+
+<span class="comment"># Bind the role to a service account</span>
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods-binding
+  namespace: production
+subjects:
+- kind: ServiceAccount
+  name: monitoring-agent
+  namespace: monitoring
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io</code></pre>
+
+      <h3>Horizontal Pod Autoscaler</h3>
+      <pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api-deployment
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70    <span class="comment"># scale up when avg CPU > 70%</span>
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80</code></pre>
+
+      <h3>Debugging in Kubernetes</h3>
+      <pre><code><span class="comment"># Full debug workflow for a pod not starting</span>
+kubectl get pods -n production          <span class="comment"># check status: Pending/CrashLoopBackOff/OOMKilled</span>
+kubectl describe pod api-xyz -n production  <span class="comment"># events section is critical</span>
+kubectl logs api-xyz -n production          <span class="comment"># app logs</span>
+kubectl logs api-xyz -n production --previous  <span class="comment"># logs from crashed container</span>
+
+<span class="comment"># Exec into a running pod</span>
+kubectl exec -it api-xyz -n production -- /bin/sh
+
+<span class="comment"># Run a debug container in the cluster</span>
+kubectl run debug --image=nicolaka/netshoot -it --rm -- bash
+<span class="comment"># netshoot has all networking tools: dig, curl, tcpdump, ping</span>
+
+<span class="comment"># Port forward to test a service locally</span>
+kubectl port-forward svc/api-service 8080:80 -n production</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Pod is in CrashLoopBackOff</div>
+        <div class="cmd">kubectl logs &lt;pod&gt; --previous</div> → app crash logs → <div class="cmd">kubectl describe pod &lt;pod&gt;</div> → check exit code
+        <div class="note">Exit code 137 = OOMKilled (increase memory limit). Exit code 1 = app error (check logs).</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Pod is stuck in Pending</div>
+        <div class="cmd">kubectl describe pod &lt;pod&gt;</div> → Events section → usually: Insufficient CPU/memory or no matching node
+        <div class="note">Check node resources: <code>kubectl describe nodes | grep -A5 "Allocated resources"</code></div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Service is not routing traffic to pods</div>
+        <div class="cmd">kubectl get endpoints &lt;service&gt;</div> → if empty, selector doesn't match pod labels
+        <div class="cmd">kubectl get pods --show-labels</div> → verify label match
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Rolling update is stuck / not progressing</div>
+        <div class="cmd">kubectl rollout status deployment/api</div> → <div class="cmd">kubectl describe deployment api</div>
+        <div class="note">Often caused by new pods failing readinessProbe. Fix the app or probe config.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Need to rollback a bad deployment quickly</div>
+        <div class="cmd">kubectl rollout undo deployment/api</div>
+        <div class="cmd">kubectl rollout undo deployment/api --to-revision=3</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Scale a deployment manually right now</div>
+        <div class="cmd">kubectl scale deployment/api --replicas=10 -n production</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Production-Grade App on Minikube</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Deploy a complete application stack on Minikube with Deployments, Services, ConfigMaps, Secrets, HPA, and perform a zero-downtime rolling update.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Setup:</strong> Start Minikube with enough resources: <code>minikube start --cpus=4 --memory=8g</code>. Enable metrics-server addon for HPA.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Deploy app:</strong> Deploy your Docker app from Topic 5 to Minikube. Use the production-grade Deployment YAML with readiness/liveness probes and resource limits.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Expose:</strong> Create a ClusterIP service and use <code>kubectl port-forward</code> to access it locally.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>HPA:</strong> Apply an HPA targeting 50% CPU. Use a load generator (<code>kubectl run load --image=busybox --command -- sh -c "while true; do wget -q -O- http://api-service; done"</code>) and watch pods scale up.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Rolling update:</strong> Update image tag to a new version. Watch <code>kubectl rollout status</code> as pods are replaced with zero downtime.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Rollback:</strong> Intentionally deploy a broken image (one that fails the health check). Watch the rollout stall. Execute <code>kubectl rollout undo</code> and verify recovery.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Traffic never drops during rolling update (verify with a curl loop). HPA scales pods up under load and back down after load stops. Rollback restores the working version within 60 seconds.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t7', icon:'🏗️', short:'Infrastructure as Code',
+    title:'7. Infrastructure as Code (Terraform / OpenTofu)',
+    subtitle:'Provision infrastructure with code, not clicks.',
+    background:`Manual infrastructure — clicking through AWS consoles, running ad-hoc commands, keeping configuration in someone's head — doesn't scale and can't be audited. Infrastructure as Code treats your servers, networks, and cloud resources the same way you treat your application code: version controlled, reviewed, and deployed through pipelines. Terraform made this mainstream. In 2024, HashiCorp relicensed Terraform to BSL (non-open-source), causing the community to fork it as OpenTofu under the Linux Foundation. In 2026, OpenTofu is production-stable, widely adopted in enterprise, and the default choice for new projects. The HCL syntax and all concepts are nearly identical.`,
+    concept:`
+      <h3>The Core Model: Desired State</h3>
+      <p>You write HCL (HashiCorp Configuration Language) describing the desired state of your infrastructure. Terraform compares this to the current state stored in the state file and generates a plan of what changes to make to reach desired state.</p>
+      <ul>
+        <li><strong>Provider:</strong> Plugin that knows how to talk to an API (AWS, GCP, GitHub, Datadog, etc.)</li>
+        <li><strong>Resource:</strong> An infrastructure object managed by Terraform (aws_instance, aws_s3_bucket)</li>
+        <li><strong>Data Source:</strong> Read-only reference to existing infrastructure not managed by this config</li>
+        <li><strong>Variable:</strong> Input parameter to make configs reusable</li>
+        <li><strong>Output:</strong> Values exported from a configuration (e.g., load balancer DNS)</li>
+        <li><strong>Module:</strong> Reusable, encapsulated group of resources</li>
+        <li><strong>State:</strong> JSON file recording what infrastructure Terraform currently manages</li>
+      </ul>
+      <div class="callout-warn"><p><strong>OpenTofu vs Terraform 2026:</strong> OpenTofu 1.7+ added native state encryption (Terraform lacks this), client-side provider functions, and continues to accept all Terraform registry providers. The CLI is a drop-in replacement: just use <code>tofu</code> instead of <code>terraform</code>.</p></div>
+    `,
+    deepdive:`
+      <h3>HCL Syntax — Full Coverage</h3>
+      <pre><code><span class="comment"># providers.tf</span>
+terraform {
+  required_version = ">= 1.7"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"      <span class="comment"># pessimistic constraint: >= 5.0, < 6.0</span>
+    }
+  }
+  <span class="comment"># Remote state backend (NEVER use local state in teams)</span>
+  backend "s3" {
+    bucket         = "my-terraform-state-bucket"
+    key            = "production/network/terraform.tfstate"
+    region         = "us-east-1"
+    encrypt        = true
+    dynamodb_table = "terraform-state-lock"  <span class="comment"># prevents concurrent applies</span>
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+  default_tags {              <span class="comment"># auto-tag ALL resources</span>
+    tags = {
+      ManagedBy   = "terraform"
+      Environment = var.environment
+    }
+  }
+}</code></pre>
+      <pre><code><span class="comment"># variables.tf</span>
+variable "aws_region" {
+  description = "AWS region to deploy into"
+  type        = string
+  default     = "us-east-1"
+}
+
+variable "environment" {
+  description = "Deployment environment"
+  type        = string
+  validation {
+    condition     = contains(["dev", "staging", "production"], var.environment)
+    error_message = "Environment must be dev, staging, or production."
+  }
+}
+
+variable "allowed_cidrs" {
+  description = "CIDRs allowed to access the load balancer"
+  type        = list(string)
+  sensitive   = false
+}</code></pre>
+      <pre><code><span class="comment"># main.tf — VPC + Subnets</span>
+resource "aws_vpc" "main" {
+  cidr_block           = "10.0.0.0/16"
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+}
+
+<span class="comment"># Dynamic blocks — create multiple similar resources</span>
+locals {
+  public_subnets = {
+    "us-east-1a" = "10.0.1.0/24"
+    "us-east-1b" = "10.0.2.0/24"
+    "us-east-1c" = "10.0.3.0/24"
+  }
+}
+
+resource "aws_subnet" "public" {
+  for_each          = local.public_subnets
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = each.value
+  availability_zone = each.key
+  map_public_ip_on_launch = true
+}
+
+<span class="comment"># Data source — reference existing resources</span>
+data "aws_ami" "amazon_linux" {
+  most_recent = true
+  owners      = ["amazon"]
+  filter {
+    name   = "name"
+    values = ["al2023-ami-*-x86_64"]
+  }
+}
+
+resource "aws_instance" "web" {
+  ami           = data.aws_ami.amazon_linux.id
+  instance_type = "t3.micro"
+  subnet_id     = aws_subnet.public["us-east-1a"].id
+  lifecycle {
+    prevent_destroy = true    <span class="comment"># safety: must explicitly remove to destroy</span>
+    create_before_destroy = true
+  }
+}</code></pre>
+
+      <h3>State Management — The Most Critical Concept</h3>
+      <pre><code><span class="comment"># State is the source of truth. Treat it like a database.</span>
+
+<span class="comment"># List resources in state</span>
+tofu state list
+
+<span class="comment"># Show details of a specific resource</span>
+tofu state show aws_instance.web
+
+<span class="comment"># Import existing manually-created infrastructure into state</span>
+tofu import aws_instance.web i-1234567890abcdef0
+
+<span class="comment"># Remove resource from state without destroying it (orphan it)</span>
+tofu state rm aws_instance.web
+
+<span class="comment"># Move resource in state (after renaming in HCL)</span>
+tofu state mv aws_instance.web aws_instance.api_server
+
+<span class="comment"># Terraform Workspaces — manage multiple environments</span>
+tofu workspace new staging
+tofu workspace select production
+tofu workspace list</code></pre>
+      <div class="callout-danger"><p><strong>Critical Pitfall — State Locking:</strong> Always configure a DynamoDB table for state locking when using S3 backend. Without it, two engineers running <code>tofu apply</code> simultaneously will corrupt the state file, causing real infrastructure resources to be deleted or duplicated.</p></div>
+
+      <h3>Modules — Reusable Infrastructure Components</h3>
+      <pre><code><span class="comment"># modules/rds/main.tf — a reusable RDS module</span>
+variable "instance_class" { type = string }
+variable "database_name"  { type = string }
+variable "subnet_ids"     { type = list(string) }
+
+resource "aws_db_instance" "this" {
+  engine            = "postgres"
+  engine_version    = "16.1"
+  instance_class    = var.instance_class
+  db_name           = var.database_name
+  db_subnet_group_name = aws_db_subnet_group.this.name
+  backup_retention_period = 7
+  deletion_protection     = true
+  skip_final_snapshot     = false
+}
+
+output "endpoint" {
+  value = aws_db_instance.this.endpoint
+}
+
+<span class="comment"># Consuming the module from root config</span>
+module "production_db" {
+  source         = "./modules/rds"
+  instance_class = "db.t3.medium"
+  database_name  = "appdb"
+  subnet_ids     = module.vpc.private_subnet_ids
+}</code></pre>
+
+      <h3>The Full Workflow</h3>
+      <pre><code><span class="comment"># 1. Initialize — downloads providers</span>
+tofu init
+
+<span class="comment"># 2. Validate — checks syntax without contacting APIs</span>
+tofu validate
+
+<span class="comment"># 3. Format — standardizes code style</span>
+tofu fmt -recursive
+
+<span class="comment"># 4. Plan — shows what will change (ALWAYS review this)</span>
+tofu plan -var-file=production.tfvars -out=tfplan
+
+<span class="comment"># 5. Apply — executes the plan</span>
+tofu apply tfplan
+
+<span class="comment"># 6. Destroy — tear down (use with extreme caution)</span>
+tofu plan -destroy
+tofu destroy</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 State is locked — someone's apply crashed</div>
+        <div class="cmd">tofu force-unlock &lt;LOCK_ID&gt;</div>
+        <div class="watchout">⚠ First confirm no other apply is actually running. Force-unlock with a running apply = state corruption.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Resource exists in AWS but not in state</div>
+        <div class="cmd">tofu import aws_instance.web &lt;instance-id&gt;</div>
+        <div class="note">Write the resource block first, then import. Run plan to verify no unexpected changes.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Plan shows resource will be destroyed and recreated unexpectedly</div>
+        <div class="cmd">tofu plan</div> → read the "(forces replacement)" annotation → add <code>lifecycle { ignore_changes = [...] }</code> if intentional drift
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I renamed a resource in HCL and plan wants to destroy+create</div>
+        <div class="cmd">tofu state mv old_resource.name new_resource.name</div>
+        <div class="note">Move in state first, then rename in HCL. Run plan — should show no changes.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Apply only specific resources</div>
+        <div class="cmd">tofu apply -target=aws_instance.web -target=aws_security_group.web</div>
+        <div class="note">Use sparingly — bypasses dependency graph. Good for emergency fixes, not normal workflow.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Three-Tier AWS Architecture</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Provision a complete three-tier VPC (public/private/data subnets), Application Load Balancer, EC2 Auto Scaling Group, and RDS instance using Terraform/OpenTofu with remote state in S3.</p>
+        <pre><code>infra/
+├── modules/
+│   ├── vpc/
+│   ├── alb/
+│   ├── asg/
+│   └── rds/
+├── environments/
+│   ├── dev/
+│   └── production/
+├── providers.tf
+└── variables.tf</code></pre>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>State backend:</strong> Manually create an S3 bucket and DynamoDB table. Configure remote backend with locking.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>VPC module:</strong> 3 AZs, public + private + data subnets, NAT Gateways, Internet Gateway, route tables.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>ALB + ASG:</strong> Application Load Balancer in public subnets. Auto Scaling Group in private subnets with launch template.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>RDS module:</strong> PostgreSQL in data subnets, multi-AZ, automated backups, encryption at rest.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Workspaces:</strong> Create dev and production workspaces. Different instance sizes per environment via tfvars files.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Import drill:</strong> Manually create a security group in AWS console. Import it into state. Verify plan shows zero changes.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> <code>tofu plan</code> shows zero changes after apply. State file is in S3, not local. Simultaneously run apply from two terminals — confirm second is blocked by DynamoDB lock.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t8', icon:'⚙️', short:'CI/CD Pipelines',
+    title:'8. CI/CD Pipelines',
+    subtitle:'Automating the path from code commit to production.',
+    background:`Continuous Integration and Continuous Delivery are the operational heartbeat of DevOps. Every time a developer pushes code, a pipeline should automatically build it, test it, scan it for vulnerabilities, and — if everything passes — deploy it. This eliminates the "deploy day" ceremony, the fear of releases, and the manual error-prone steps in between. In 2026, GitHub Actions has become the dominant CI/CD platform for most organizations, GitLab CI remains strong in self-hosted enterprise environments, and the industry has largely moved to pipeline-as-code (YAML in your repository) away from UI-configured tools like classic Jenkins. ArgoCD and FluxCD handle the GitOps continuous delivery side for Kubernetes.`,
+    concept:`
+      <h3>CI vs CD — The Distinction</h3>
+      <ul>
+        <li><strong>Continuous Integration (CI):</strong> Every commit triggers an automated build and test. The goal is to catch integration problems fast. Output: a tested, versioned artifact.</li>
+        <li><strong>Continuous Delivery (CD):</strong> Every passing CI build is automatically deployable to production. The deployment itself may require a human approval gate.</li>
+        <li><strong>Continuous Deployment:</strong> Goes further — every passing CI build is automatically deployed to production with no human gate.</li>
+      </ul>
+      <div class="callout-info"><p><strong>Pipeline-as-Code:</strong> Your pipeline definition lives in the repository alongside your code. It's version controlled, reviewed in PRs, and changes to the pipeline go through the same process as changes to the application. This is the 2026 standard.</p></div>
+
+      <h3>The Anatomy of a Pipeline</h3>
+      <ul>
+        <li><strong>Trigger:</strong> What starts the pipeline (push to main, PR opened, tag created, schedule)</li>
+        <li><strong>Job:</strong> A unit of work that runs on a runner/agent. Jobs can run in parallel or sequentially.</li>
+        <li><strong>Step/Stage:</strong> Individual commands within a job.</li>
+        <li><strong>Runner/Agent:</strong> The compute that executes jobs (GitHub-hosted, self-hosted, GitLab Runner)</li>
+        <li><strong>Artifact:</strong> Files produced by one job and consumed by another (built binary, test reports)</li>
+        <li><strong>Secret:</strong> Encrypted environment variables (API keys, credentials) stored in the CI platform</li>
+      </ul>
+    `,
+    deepdive:`
+      <h3>GitHub Actions — Complete Production Workflow</h3>
+      <pre><code><span class="comment"># .github/workflows/ci-cd.yml</span>
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [created]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: \${{ github.repository }}
+
+jobs:
+  <span class="comment"># ---- Stage 1: Test ----</span>
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Run linting
+      run: flake8 src/ --max-line-length=100
+
+    - name: Run tests with coverage
+      run: pytest --cov=src --cov-report=xml --cov-fail-under=80
+
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report
+        path: coverage.xml
+
+  <span class="comment"># ---- Stage 2: Build & Scan (only on main push) ----</span>
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      image-digest: \${{ steps.build.outputs.digest }}
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Log in to container registry
+      uses: docker/login-action@v3
+      with:
+        registry: \${{ env.REGISTRY }}
+        username: \${{ github.actor }}
+        password: \${{ secrets.GITHUB_TOKEN }}  <span class="comment"># auto-provided, no setup needed</span>
+
+    - name: Extract metadata
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: \${{ env.REGISTRY }}/\${{ env.IMAGE_NAME }}
+        tags: |
+          type=sha,prefix=sha-
+          type=ref,event=branch
+          type=semver,pattern={{version}}
+
+    - name: Build and push
+      id: build
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        push: true
+        tags: \${{ steps.meta.outputs.tags }}
+        cache-from: type=gha      <span class="comment"># GitHub Actions cache for Docker layers</span>
+        cache-to: type=gha,mode=max
+
+    - name: Scan image for vulnerabilities
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: \${{ env.REGISTRY }}/\${{ env.IMAGE_NAME }}:sha-\${{ github.sha }}
+        exit-code: '1'
+        severity: 'CRITICAL'
+
+  <span class="comment"># ---- Stage 3: Deploy to staging ----</span>
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging       <span class="comment"># GitHub environment with secrets + protection rules</span>
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: \${{ secrets.AWS_ROLE_ARN }}  <span class="comment"># OIDC, no long-lived keys</span>
+        aws-region: us-east-1
+
+    - name: Deploy to EKS
+      run: |
+        aws eks update-kubeconfig --name staging-cluster --region us-east-1
+        kubectl set image deployment/api api=\${{ env.REGISTRY }}/\${{ env.IMAGE_NAME }}:sha-\${{ github.sha }}
+        kubectl rollout status deployment/api --timeout=300s</code></pre>
+
+      <h3>OIDC — No More Long-Lived Secrets in CI</h3>
+      <div class="callout-info"><p><strong>2026 Security Standard:</strong> Never store AWS_ACCESS_KEY_ID in GitHub secrets. Use OIDC federation — GitHub generates a short-lived JWT, AWS validates it and issues temporary credentials. No long-lived credentials anywhere.</p></div>
+      <pre><code><span class="comment"># AWS IAM configuration (Terraform)</span>
+resource "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
+  client_id_list  = ["sts.amazonaws.com"]
+  thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
+}
+
+resource "aws_iam_role" "github_actions" {
+  name = "github-actions-role"
+  assume_role_policy = jsonencode({
+    Statement = [{
+      Action = "sts:AssumeRoleWithWebIdentity"
+      Principal = { Federated = aws_iam_openid_connect_provider.github.arn }
+      Condition = {
+        StringLike = {
+          "token.actions.githubusercontent.com:sub" = "repo:myorg/myrepo:*"
+        }
+      }
+    }]
+  })
+}</code></pre>
+
+      <h3>GitLab CI — Production Pipeline</h3>
+      <pre><code><span class="comment"># .gitlab-ci.yml</span>
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  DOCKER_DRIVER: overlay2
+  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+test:
+  stage: test
+  image: python:3.12-slim
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .cache/pip
+  script:
+    - pip install -r requirements.txt
+    - pytest --cov=src --cov-fail-under=80
+
+build:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker build -t $IMAGE .
+    - docker push $IMAGE
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  script:
+    - kubectl set image deployment/api api=$IMAGE
+    - kubectl rollout status deployment/api
+  environment:
+    name: production
+    url: https://api.example.com
+  when: manual      <span class="comment"># require human approval for production</span>
+  only:
+    - main</code></pre>
+
+      <h3>Pipeline Optimization — Speed Matters</h3>
+      <pre><code><span class="comment"># Common pipeline speed techniques:</span>
+
+<span class="comment"># 1. Dependency caching</span>
+- uses: actions/cache@v4
+  with:
+    path: ~/.cache/pip
+    key: pip-\${{ hashFiles('requirements.txt') }}    <span class="comment"># invalidate only when deps change</span>
+
+<span class="comment"># 2. Parallel jobs</span>
+jobs:
+  unit-test:    runs-on: ubuntu-latest ...
+  lint:         runs-on: ubuntu-latest ...
+  type-check:   runs-on: ubuntu-latest ...
+  build:
+    needs: [unit-test, lint, type-check]   <span class="comment"># waits for all three</span>
+
+<span class="comment"># 3. Docker layer caching in CI</span>
+cache-from: type=gha
+cache-to: type=gha,mode=max
+
+<span class="comment"># 4. Skip CI when appropriate</span>
+git commit -m "docs: update README [skip ci]"</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Pipeline passes but deployment fails silently</div>
+        <div class="cmd">kubectl rollout status deployment/api --timeout=300s</div> → this command exits non-zero if rollout fails, causing pipeline to fail correctly
+        <div class="watchout">⚠ Without rollout status check, pipeline marks deploy as success even if pods are CrashLoopBackOff.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Secrets are being exposed in pipeline logs</div>
+        <div class="note">Never echo or print secrets. GitHub/GitLab mask registered secrets in logs. Use <code>::add-mask::$SECRET</code> in GitHub Actions for dynamic values.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Pipeline is too slow — taking 20+ minutes</div>
+        <div class="cmd">Parallelize independent jobs</div> → <div class="cmd">Add dependency caching</div> → <div class="cmd">Add Docker layer caching</div>
+        <div class="note">Target: test + build under 5 minutes. Over 10 minutes = developers stop waiting and context switch.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I need to run pipeline only when specific files change</div>
+        <div class="cmd">on: push: paths: ['src/**', 'requirements.txt']</div> (GitHub Actions)
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Trigger a pipeline manually with a parameter</div>
+        <div class="cmd">on: workflow_dispatch: inputs: environment: ...</div>
+        <div class="note">workflow_dispatch enables manual triggers with custom inputs from the GitHub UI.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: End-to-End CI/CD Pipeline</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Build a complete GitHub Actions pipeline that tests, builds, scans, and deploys the application from Topic 5 to your Minikube cluster from Topic 6.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Test stage:</strong> Run pytest with 80% coverage minimum. Pipeline fails if coverage drops below threshold.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Build stage:</strong> Build Docker image, push to GitHub Container Registry (ghcr.io). Tag with commit SHA. Enable Docker layer caching.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Scan stage:</strong> Trivy scan of the pushed image. Fail on CRITICAL vulnerabilities.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Deploy stage:</strong> Update Kubernetes deployment image tag. Wait for rollout. Only runs on main branch pushes.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Failure drill:</strong> Introduce a failing test. Confirm pipeline stops at test stage and never builds or deploys.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Optimization:</strong> Add pip caching. Parallelize lint and test. Measure pipeline time before and after.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Full pipeline runs under 8 minutes. A broken commit never reaches the deploy stage. A successful commit deploys automatically and <code>kubectl rollout status</code> confirms healthy rollout.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t9', icon:'📊', short:'Monitoring & Observability',
+    title:'9. Monitoring & Observability',
+    subtitle:'Metrics, logs, traces — knowing what your system is doing.',
+    background:`Deploying software is only half the job. The other half is knowing whether it's working, why it isn't, and how long before it breaks again. Monitoring tells you something is wrong. Observability tells you why. The three pillars are metrics (numbers over time), logs (discrete events), and traces (the path of a request through distributed services). In 2026, OpenTelemetry has become the universal standard for instrumentation — one SDK, any backend. The Prometheus + Grafana + Loki + Tempo stack (the LGTM stack) is the dominant open-source observability platform. Understanding how to instrument code, write PromQL queries, and build meaningful dashboards is now a core DevOps expectation.`,
+    concept:`
+      <h3>The Three Pillars of Observability</h3>
+      <ul>
+        <li><strong>Metrics:</strong> Numerical measurements over time. CPU usage, request rate, error rate, latency percentiles. Stored efficiently in time-series databases like Prometheus. Best for alerting and dashboards.</li>
+        <li><strong>Logs:</strong> Discrete, timestamped events with context. "User 12345 failed login attempt from IP 1.2.3.4." Best for debugging specific incidents.</li>
+        <li><strong>Traces:</strong> The journey of a single request through distributed services. Shows exactly which service added how much latency. Essential for debugging microservices.</li>
+      </ul>
+
+      <h3>RED Method — The Service Health Framework</h3>
+      <p>For any service, monitor these three metrics:</p>
+      <ul>
+        <li><strong>R</strong>ate: Requests per second being processed</li>
+        <li><strong>E</strong>rrors: Rate of failed requests</li>
+        <li><strong>D</strong>uration: Distribution of response times (p50, p95, p99)</li>
+      </ul>
+      <div class="callout-info"><p><strong>SLOs and Error Budgets:</strong> Define a Service Level Objective — e.g., "99.9% of requests succeed in under 500ms." Calculate your error budget (0.1% = ~43 minutes downtime/month). When the budget is consumed, stop feature work and fix reliability.</p></div>
+
+      <h3>OpenTelemetry — The 2026 Standard</h3>
+      <p>OpenTelemetry (OTel) provides vendor-neutral APIs, SDKs, and a collector for generating, collecting, and exporting telemetry. Instrument once, send to Prometheus, Jaeger, Datadog, or any OTLP-compatible backend.</p>
+    `,
+    deepdive:`
+      <h3>Prometheus — Setup & Configuration</h3>
+      <pre><code><span class="comment"># prometheus.yml</span>
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets: ["alertmanager:9093"]
+
+rule_files:
+  - "alert_rules/*.yml"
+
+scrape_configs:
+  <span class="comment"># Scrape Prometheus itself</span>
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  <span class="comment"># Kubernetes pod auto-discovery</span>
+  - job_name: "kubernetes-pods"
+    kubernetes_sd_configs:
+      - role: pod
+    relabel_configs:
+      <span class="comment"># Only scrape pods with this annotation</span>
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+        action: keep
+        regex: "true"
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_port]
+        action: replace
+        target_label: __address__</code></pre>
+
+      <h3>PromQL — Query Language Deep Dive</h3>
+      <pre><code><span class="comment"># Instant vector — current value</span>
+http_requests_total
+
+<span class="comment"># Range vector — values over a time window</span>
+http_requests_total[5m]
+
+<span class="comment"># Rate — per-second rate of increase over 5 minutes</span>
+<span class="comment"># Always use rate() with counters, not raw counter values</span>
+rate(http_requests_total[5m])
+
+<span class="comment"># Error rate as a percentage</span>
+sum(rate(http_requests_total{status=~"5.."}[5m]))
+/
+sum(rate(http_requests_total[5m])) * 100
+
+<span class="comment"># 99th percentile latency (requires histogram metric)</span>
+histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+
+<span class="comment"># CPU usage by pod (from kube-state-metrics)</span>
+sum(rate(container_cpu_usage_seconds_total{namespace="production"}[5m])) by (pod)
+
+<span class="comment"># Memory usage as % of limit</span>
+(container_memory_working_set_bytes / container_spec_memory_limit_bytes) * 100</code></pre>
+
+      <h3>Alert Rules</h3>
+      <pre><code><span class="comment"># alert_rules/api.yml</span>
+groups:
+- name: api_alerts
+  rules:
+  - alert: HighErrorRate
+    expr: |
+      sum(rate(http_requests_total{status=~"5.."}[5m]))
+      /
+      sum(rate(http_requests_total[5m])) > 0.01
+    for: 5m                   <span class="comment"># must be true for 5min before firing</span>
+    labels:
+      severity: critical
+      team: backend
+    annotations:
+      summary: "High error rate on {{ $labels.job }}"
+      description: "Error rate is {{ $value | humanizePercentage }}"
+      runbook: "https://wiki.internal/runbooks/high-error-rate"
+
+  - alert: HighLatency
+    expr: |
+      histogram_quantile(0.99,
+        sum(rate(http_request_duration_seconds_bucket[5m])) by (le, job)
+      ) > 0.5
+    for: 10m
+    labels:
+      severity: warning</code></pre>
+
+      <h3>OpenTelemetry Instrumentation</h3>
+      <pre><code><span class="comment"># Auto-instrumentation for Python FastAPI (zero code changes)</span>
+pip install opentelemetry-distro opentelemetry-exporter-otlp
+opentelemetry-bootstrap -a install
+
+<span class="comment"># Run with auto-instrumentation</span>
+OTEL_SERVICE_NAME=api-service \
+OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317 \
+opentelemetry-instrument uvicorn src.main:app</code></pre>
+      <pre><code><span class="comment"># Manual instrumentation for custom spans</span>
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+
+tracer = trace.get_tracer(__name__)
+
+async def process_payment(payment_id: str):
+    with tracer.start_as_current_span("process_payment") as span:
+        span.set_attribute("payment.id", payment_id)
+        span.set_attribute("payment.amount", 99.99)
+        try:
+            result = await payment_gateway.charge(payment_id)
+            span.set_status(trace.StatusCode.OK)
+            return result
+        except Exception as e:
+            span.record_exception(e)
+            span.set_status(trace.StatusCode.ERROR, str(e))
+            raise</code></pre>
+
+      <h3>Loki — Log Aggregation</h3>
+      <pre><code><span class="comment"># LogQL — Loki's query language (similar to PromQL)</span>
+
+<span class="comment"># Filter logs by label</span>
+{namespace="production", app="api"}
+
+<span class="comment"># Filter by content</span>
+{app="api"} |= "ERROR"
+
+<span class="comment"># Parse JSON logs and filter by field</span>
+{app="api"} | json | status >= 500
+
+<span class="comment"># Rate of error logs over time (for Grafana)</span>
+sum(rate({app="api"} |= "ERROR" [5m])) by (pod)</code></pre>
+
+      <h3>Grafana Dashboard Best Practices</h3>
+      <pre><code><span class="comment"># Grafana Dashboard JSON (key panel structure)</span>
+{
+  "title": "API Service Overview",
+  "panels": [
+    {
+      "title": "Request Rate (RPS)",
+      "type": "timeseries",
+      "targets": [{"expr": "sum(rate(http_requests_total[5m])) by (status)"}]
+    },
+    {
+      "title": "P99 Latency",
+      "type": "timeseries",
+      "targets": [{"expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))"}],
+      "thresholds": [{"value": 0.5, "color": "red"}]  <span class="comment"># red line at 500ms SLO</span>
+    },
+    {
+      "title": "Error Rate %",
+      "type": "stat",
+      "targets": [{"expr": "sum(rate(http_requests_total{status=~'5..'}[5m])) / sum(rate(http_requests_total[5m])) * 100"}]
+    }
+  ]
+}</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Alert firing but I don't know what it means</div>
+        <div class="cmd">Every alert must have a runbook_url annotation</div> → go to the runbook → follow steps
+        <div class="note">No runbook = alert is incomplete. Always write the runbook when writing the alert.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Prometheus not scraping a target</div>
+        <div class="cmd">Prometheus UI → Status → Targets</div> → find failing target → check error message
+        <div class="note">Common: wrong port, missing /metrics endpoint, firewall blocking Prometheus → target.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 PromQL returns "no data" for my query</div>
+        <div class="cmd">Check metric name exists:</div> <div class="cmd">curl localhost:9090/api/v1/label/__name__/values | jq '.data[]' | grep mymetric</div>
+        <div class="note">Check your label selectors — one wrong label returns empty. Use Prometheus Graph UI to explore.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Grafana dashboard shows "N/A" for all panels</div>
+        <div class="cmd">Check data source configuration</div> → verify Prometheus URL → test connection → check time range selector
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 I need to find which pod is causing high CPU</div>
+        <div class="cmd">sum(rate(container_cpu_usage_seconds_total[5m])) by (pod)</div> → sort descending in Grafana
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Full Observability Stack</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Deploy Prometheus, Grafana, and Loki via Docker Compose. Instrument the Topic 5 app with OpenTelemetry. Build a dashboard covering the RED method with firing alerts.</p>
+        <pre><code>observability/
+├── docker-compose.yml
+├── prometheus/
+│   ├── prometheus.yml
+│   └── alert_rules/
+│       └── api.yml
+├── grafana/
+│   └── provisioning/
+│       ├── datasources/
+│       └── dashboards/
+└── loki/
+    └── config.yml</code></pre>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Stack:</strong> Docker Compose with Prometheus, Grafana, Loki, and Promtail (log shipper) from your app container.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Instrument:</strong> Add OpenTelemetry to your FastAPI app. Export metrics to Prometheus format. Export traces (use Jaeger as receiver).</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Dashboard:</strong> Build a Grafana dashboard with 4 panels: Request Rate, Error Rate %, P99 Latency, Active Pods. Add RED method SLO threshold lines.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Alerts:</strong> Write alert rules for: error rate > 1%, P99 latency > 500ms. Configure Alertmanager to send to a webhook (use webhook.site for testing).</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Trigger alerts:</strong> Write a script that hammers the API and triggers 500 errors. Verify alert fires in Prometheus and notification arrives at webhook.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> All four dashboard panels show real data. Error rate alert fires within 5 minutes of introducing errors. Loki shows structured JSON logs filterable by status code. Trace shows request path through the API.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t10', icon:'☁️', short:'Cloud Providers',
+    title:'10. Cloud Computing (AWS / GCP / Azure)',
+    subtitle:'Renting compute, storage, and networking at global scale.',
+    background:`The cloud transformed infrastructure from capital expenditure (buy servers) to operational expenditure (rent compute by the hour). Every DevOps engineer works in at least one cloud provider, and the concepts transfer across providers even if the service names differ. AWS has the largest market share and service catalog. GCP leads in Kubernetes (they invented it) and data/ML. Azure dominates in enterprises with Microsoft ecosystems. In 2026, multi-cloud and cloud-agnostic architectures are increasingly common, making it more important to understand the core concepts (IAM, networking, storage, managed services) than to memorize any single provider's console.`,
+    concept:`
+      <h3>The Core Service Categories</h3>
+      <ul>
+        <li><strong>Compute:</strong> EC2 (VMs), Lambda (serverless functions), ECS/EKS (containers), Fargate (serverless containers)</li>
+        <li><strong>Storage:</strong> S3 (object), EBS (block), EFS (file), Glacier (archive)</li>
+        <li><strong>Database:</strong> RDS (relational), DynamoDB (NoSQL), ElastiCache (Redis/Memcached), Redshift (warehouse)</li>
+        <li><strong>Networking:</strong> VPC, subnets, Security Groups, NACLs, Route53, CloudFront, ALB/NLB</li>
+        <li><strong>Security:</strong> IAM, KMS, Secrets Manager, WAF, GuardDuty, Security Hub</li>
+        <li><strong>Observability:</strong> CloudWatch (metrics/logs/alarms), X-Ray (tracing), CloudTrail (audit)</li>
+      </ul>
+
+      <h3>IAM — The Security Perimeter</h3>
+      <p>IAM (Identity and Access Management) is the most critical service in any cloud provider. Every action against any AWS API requires IAM authorization. Getting this wrong is how cloud breaches happen.</p>
+      <ul>
+        <li><strong>Users:</strong> Long-term credentials for humans (prefer SSO/federated identity)</li>
+        <li><strong>Roles:</strong> Temporary credentials assumed by services, applications, or CI/CD</li>
+        <li><strong>Policies:</strong> JSON documents defining what actions are allowed on which resources</li>
+        <li><strong>Principle of Least Privilege:</strong> Grant only the minimum permissions required</li>
+      </ul>
+    `,
+    deepdive:`
+      <h3>VPC Design — Production Network Architecture</h3>
+      <pre><code><span class="comment"># Production VPC: 3 tiers across 3 AZs = 9 subnets minimum</span>
+<span class="comment">#</span>
+<span class="comment"># Public subnets (10.0.1-3.0/24): ALB, NAT Gateways, Bastion</span>
+<span class="comment"># Private subnets (10.0.11-13.0/24): Application servers, EKS nodes</span>
+<span class="comment"># Data subnets (10.0.21-23.0/24): RDS, ElastiCache (no internet access)</span>
+<span class="comment">#</span>
+<span class="comment"># Internet Gateway: attached to VPC, routes 0.0.0.0/0 for public subnets</span>
+<span class="comment"># NAT Gateway: in each public subnet, allows private subnets outbound internet</span>
+<span class="comment"># Route table: public → IGW, private → NAT GW, data → local only</span>
+
+<span class="comment"># Security Groups (stateful — return traffic automatically allowed)</span>
+<span class="comment"># ALB SG: inbound 80/443 from 0.0.0.0/0</span>
+<span class="comment"># App SG: inbound 8080 from ALB SG only (SG-to-SG reference)</span>
+<span class="comment"># DB SG: inbound 5432 from App SG only</span></code></pre>
+
+      <h3>IAM Policies — Least Privilege Examples</h3>
+      <pre><code><span class="comment"># Bad: wildcard permissions (never do this)</span>
+{
+  "Effect": "Allow",
+  "Action": "*",
+  "Resource": "*"
+}
+
+<span class="comment"># Good: specific service, specific actions, specific resource</span>
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::my-app-bucket/uploads/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::my-app-bucket",
+      "Condition": {
+        "StringLike": {"s3:prefix": ["uploads/*"]}
+      }
+    }
+  ]
+}</code></pre>
+
+      <h3>S3 — Beyond Basic Storage</h3>
+      <pre><code><span class="comment"># S3 as a static website with CloudFront</span>
+aws s3 mb s3://my-static-site
+aws s3 website s3://my-static-site --index-document index.html
+
+<span class="comment"># Lifecycle rules — automatically transition old files to cheaper storage</span>
+aws s3api put-bucket-lifecycle-configuration \
+  --bucket my-app-logs \
+  --lifecycle-configuration '{
+    "Rules": [{
+      "ID": "archive-old-logs",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "logs/"},
+      "Transitions": [
+        {"Days": 30, "StorageClass": "STANDARD_IA"},
+        {"Days": 90, "StorageClass": "GLACIER"}
+      ],
+      "Expiration": {"Days": 365}
+    }]
+  }'
+
+<span class="comment"># Block all public access (enable this by default)</span>
+aws s3api put-public-access-block \
+  --bucket my-bucket \
+  --public-access-block-configuration \
+    "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"</code></pre>
+
+      <h3>EKS — Managed Kubernetes on AWS</h3>
+      <pre><code><span class="comment"># eksctl — the recommended EKS cluster tool</span>
+eksctl create cluster \
+  --name production \
+  --region us-east-1 \
+  --nodegroup-name workers \
+  --node-type m5.xlarge \
+  --nodes 3 \
+  --nodes-min 2 \
+  --nodes-max 10 \
+  --managed \
+  --with-oidc                   <span class="comment"># enables IAM Roles for Service Accounts</span>
+
+<span class="comment"># IAM Roles for Service Accounts (IRSA) — k8s pod assumes AWS IAM role</span>
+eksctl create iamserviceaccount \
+  --name my-app-sa \
+  --namespace production \
+  --cluster production \
+  --attach-policy-arn arn:aws:iam::123456789:policy/MyAppPolicy \
+  --approve</code></pre>
+
+      <h3>Secrets Manager — Never Store Secrets in Code</h3>
+      <pre><code><span class="comment"># Store a secret</span>
+aws secretsmanager create-secret \
+  --name production/database/password \
+  --secret-string '{"username":"dbuser","password":"super-secret-pw"}'
+
+<span class="comment"># Retrieve in application code (Python)</span>
+import boto3, json
+
+def get_secret(secret_name: str) -> dict:
+    client = boto3.client("secretsmanager", region_name="us-east-1")
+    response = client.get_secret_value(SecretId=secret_name)
+    return json.loads(response["SecretString"])
+
+db_creds = get_secret("production/database/password")
+
+<span class="comment"># In Kubernetes: use External Secrets Operator to sync to K8s Secrets</span>
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: db-credentials
+spec:
+  secretStoreRef:
+    name: aws-secrets-manager
+    kind: ClusterSecretStore
+  target:
+    name: db-secret
+  data:
+  - secretKey: password
+    remoteRef:
+      key: production/database/password
+      property: password</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 EC2 instance can't reach the internet</div>
+        <div class="cmd">Check: Is it in a private subnet?</div> → Does private subnet route table have NAT Gateway as default route? → Is NAT Gateway running?
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 Application on EC2 can't connect to RDS</div>
+        <div class="cmd">Security group check:</div> RDS SG must have inbound rule for port 5432 from EC2's security group (not IP — use SG reference)
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 IAM permission denied in application</div>
+        <div class="cmd">Check CloudTrail → filter by errorCode "AccessDenied"</div> → copy the exact action and resource → add to IAM policy
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 S3 bucket returning 403 despite correct IAM policy</div>
+        <div class="cmd">Check bucket policy + Block Public Access settings</div> → S3 denies if either bucket policy or IAM denies → must both allow
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 I need to find which AWS resources cost the most</div>
+        <div class="cmd">AWS Cost Explorer → Group by Service → Group by Tag</div> → set up cost allocation tags for all Terraform-managed resources
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Serverless API with Global CDN</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Deploy a globally distributed static frontend (S3 + CloudFront) and a serverless Python API (Lambda + API Gateway) with IAM least-privilege and Secrets Manager integration — all via Terraform.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Frontend:</strong> Deploy a React/HTML app to S3. Create CloudFront distribution with HTTPS, custom domain, and cache behaviors.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Lambda API:</strong> Python Lambda function that reads a secret from Secrets Manager and returns a JSON response.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>IAM:</strong> Lambda execution role with only <code>secretsmanager:GetSecretValue</code> on the specific secret ARN. Nothing else.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>API Gateway:</strong> HTTP API routing <code>/api/*</code> to Lambda. Connect to CloudFront distribution.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Everything in Terraform:</strong> No manual console clicks. S3, CloudFront, Lambda, API Gateway, IAM, Secrets Manager.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Access the CloudFront URL — HTML loads. Call <code>/api/health</code> — Lambda returns JSON. Try calling the Lambda directly without API Gateway — it should fail (no public URL). Verify CloudTrail shows no AccessDenied errors.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t11', icon:'🔧', short:'Configuration Management',
+    title:'11. Configuration Management (Ansible)',
+    subtitle:'Automating server configuration at scale.',
+    background:`Terraform provisions the infrastructure — the EC2 instance, the VPC, the database. But after an EC2 instance exists, who installs Nginx on it? Who deploys the application? Who ensures the same configuration exists across 200 servers? That's configuration management. Ansible is the dominant tool for this layer — agentless (uses SSH), uses YAML (called playbooks), and is idempotent (running a playbook twice produces the same result). While container-first architectures reduce the need for Ansible (containers bake in all configuration at build time), Ansible remains essential for managing the host infrastructure beneath containers, configuring bare-metal servers, and orchestrating complex multi-step deployment workflows.`,
+    concept:`
+      <h3>Ansible Architecture</h3>
+      <ul>
+        <li><strong>Control Node:</strong> Your machine. Ansible runs here.</li>
+        <li><strong>Managed Nodes:</strong> Target servers. Only need SSH + Python. No agent installed.</li>
+        <li><strong>Inventory:</strong> List of managed nodes, grouped by role. Can be static (INI/YAML file) or dynamic (pulls from AWS/GCP API).</li>
+        <li><strong>Playbook:</strong> YAML file defining a sequence of plays against inventory groups.</li>
+        <li><strong>Play:</strong> Maps a set of hosts to a set of tasks.</li>
+        <li><strong>Task:</strong> A single action using a module.</li>
+        <li><strong>Module:</strong> Pre-built unit of work (apt, yum, copy, template, service, docker_container).</li>
+        <li><strong>Role:</strong> A structured, reusable collection of tasks, variables, templates, and handlers.</li>
+        <li><strong>Handler:</strong> A task that only runs when notified (e.g., "restart nginx" only when config changed).</li>
+      </ul>
+      <div class="callout-info"><p><strong>Idempotency:</strong> The defining property of Ansible. Every module is designed so running it multiple times produces the same result. The <code>apt</code> module checks if a package is installed before installing it. The <code>service</code> module checks if a service is running before starting it. This means you can run playbooks against servers in any state and reach the desired state safely.</p></div>
+    `,
+    deepdive:`
+      <h3>Inventory</h3>
+      <pre><code><span class="comment"># inventory/production.yml</span>
+all:
+  children:
+    web:
+      hosts:
+        web-01.prod.example.com:
+          ansible_user: ec2-user
+        web-02.prod.example.com:
+          ansible_user: ec2-user
+      vars:
+        nginx_worker_processes: auto
+
+    db:
+      hosts:
+        db-01.prod.example.com:
+          ansible_user: ec2-user
+          postgres_version: "16"
+
+<span class="comment"># Dynamic inventory for AWS EC2 (auto-discovers instances by tag)</span>
+<span class="comment"># inventory/aws_ec2.yml</span>
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+filters:
+  "tag:Environment": production
+  "instance-state-name": running
+keyed_groups:
+  - key: tags.Role          <span class="comment"># group by the "Role" EC2 tag</span>
+    prefix: role</code></pre>
+
+      <h3>Production Playbook</h3>
+      <pre><code><span class="comment"># playbooks/deploy_nginx.yml</span>
+---
+- name: Configure and deploy Nginx web servers
+  hosts: web
+  become: true             <span class="comment"># sudo</span>
+  vars:
+    nginx_version: "1.25"
+    app_port: 8080
+
+  pre_tasks:
+  - name: Ensure system is up to date
+    ansible.builtin.apt:
+      update_cache: true
+      upgrade: safe
+    when: ansible_os_family == "Debian"
+
+  roles:
+  - role: geerlingguy.nginx    <span class="comment"># community role from Ansible Galaxy</span>
+
+  tasks:
+  - name: Deploy Nginx config from template
+    ansible.builtin.template:
+      src: templates/nginx.conf.j2
+      dest: /etc/nginx/nginx.conf
+      owner: root
+      group: root
+      mode: '0644'
+      validate: nginx -t -c %s    <span class="comment"># test config before replacing</span>
+    notify: Reload Nginx          <span class="comment"># triggers handler only if changed</span>
+
+  - name: Ensure Nginx is running and enabled
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: true
+
+  handlers:
+  - name: Reload Nginx
+    ansible.builtin.service:
+      name: nginx
+      state: reloaded</code></pre>
+
+      <h3>Jinja2 Templates</h3>
+      <pre><code><span class="comment"># templates/nginx.conf.j2 — dynamic config from Ansible variables</span>
+worker_processes {{ nginx_worker_processes | default('auto') }};
+
+http {
+    upstream backend {
+        {% for host in groups['app'] %}
+        server {{ hostvars[host]['ansible_default_ipv4']['address'] }}:{{ app_port }};
+        {% endfor %}
+    }
+
+    server {
+        listen 80;
+        location / {
+            proxy_pass http://backend;
+        }
+    }
+}</code></pre>
+
+      <h3>Ansible Vault — Secrets Management</h3>
+      <pre><code><span class="comment"># Encrypt a secrets file</span>
+ansible-vault encrypt group_vars/production/secrets.yml
+
+<span class="comment"># Create encrypted variable inline</span>
+ansible-vault encrypt_string 'super-secret-password' --name 'db_password'
+
+<span class="comment"># Run playbook with vault password</span>
+ansible-playbook deploy.yml --vault-password-file ~/.vault_pass
+<span class="comment"># Or use an env var (better for CI)</span>
+ANSIBLE_VAULT_PASSWORD_FILE=~/.vault_pass ansible-playbook deploy.yml
+
+<span class="comment"># View encrypted file</span>
+ansible-vault view group_vars/production/secrets.yml</code></pre>
+
+      <h3>Roles — Structuring Reusable Ansible Code</h3>
+      <pre><code>roles/
+└── nginx/
+    ├── tasks/
+    │   └── main.yml       <span class="comment"># list of tasks</span>
+    ├── handlers/
+    │   └── main.yml       <span class="comment"># handlers (reload, restart)</span>
+    ├── templates/
+    │   └── nginx.conf.j2  <span class="comment"># Jinja2 templates</span>
+    ├── files/
+    │   └── ssl/           <span class="comment"># static files to copy</span>
+    ├── vars/
+    │   └── main.yml       <span class="comment"># role-scoped variables (high precedence)</span>
+    └── defaults/
+        └── main.yml       <span class="comment"># default values (lowest precedence, easily overridden)</span></code></pre>
+
+      <h3>Running Ansible</h3>
+      <pre><code><span class="comment"># Run a playbook</span>
+ansible-playbook -i inventory/production.yml playbooks/deploy_nginx.yml
+
+<span class="comment"># Dry run (check mode — shows what WOULD change)</span>
+ansible-playbook -i inventory/production.yml playbooks/deploy_nginx.yml --check
+
+<span class="comment"># Run against specific hosts only</span>
+ansible-playbook playbooks/deploy_nginx.yml --limit web-01.prod.example.com
+
+<span class="comment"># Run only specific tagged tasks</span>
+ansible-playbook playbooks/deploy.yml --tags "nginx,ssl"
+
+<span class="comment"># Ad-hoc command (run without a playbook)</span>
+ansible web -i inventory/production.yml -m ansible.builtin.service \
+  -a "name=nginx state=restarted" --become</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Playbook fails on one host — how to retry</div>
+        <div class="cmd">ansible-playbook deploy.yml --limit @deploy.retry</div>
+        <div class="note">Ansible auto-creates a .retry file listing failed hosts. Re-run against only them.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 "UNREACHABLE" error for a host</div>
+        <div class="cmd">ansible web-01 -m ping</div> → check SSH connectivity → verify ansible_user and SSH key
+        <div class="note">Test manually: <code>ssh ec2-user@web-01.example.com</code></div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Handler not running after task changed</div>
+        <div class="note">Handlers run at the END of the play, not immediately after the task. If play fails before end, handlers don't run. Use <code>--force-handlers</code> to run them anyway.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 I need to run a playbook in CI without an interactive vault password</div>
+        <div class="cmd">ANSIBLE_VAULT_PASSWORD_FILE=/path/to/vault_pass ansible-playbook playbook.yml</div>
+        <div class="note">Store vault password in CI secrets. Write it to a temp file at pipeline start.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 Test what a playbook would change before running</div>
+        <div class="cmd">ansible-playbook playbook.yml --check --diff</div>
+        <div class="note">--diff shows exact file changes (like git diff). Always run in check mode before production apply.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Automated Server Configuration with Ansible</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Write an Ansible role to configure a fleet of web servers: install Nginx, deploy a config from a Jinja2 template, manage secrets with Vault, and integrate with the CI/CD pipeline from Topic 8.</p>
+        <pre><code>ansible-project/
+├── inventory/
+│   ├── production.yml
+│   └── staging.yml
+├── group_vars/
+│   ├── all.yml
+│   └── production/
+│       └── secrets.yml     (vault-encrypted)
+├── roles/
+│   └── webserver/
+├── playbooks/
+│   └── deploy_web.yml
+└── ansible.cfg</code></pre>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Vagrant setup:</strong> Use Vagrant to spin up 2 local VMs simulating web servers. Write the inventory file pointing to them.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Role:</strong> Create a webserver role: install Nginx, deploy Jinja2 template config using inventory host vars, ensure service is running and enabled.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Secrets:</strong> Store an API key in Ansible Vault. Reference it in the Jinja2 template as an environment variable passed to the app.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Idempotency check:</strong> Run the playbook twice. Verify second run shows "changed=0" on all tasks. Manually change a config file on the server. Run again — verify it self-corrects.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>CI integration:</strong> Add Ansible playbook execution to your GitHub Actions pipeline from Topic 8 as a post-deploy configuration step.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> <code>ansible-playbook deploy_web.yml --check --diff</code> shows zero changes after a successful run. Both VMs serve the configured Nginx page. Vault-encrypted variable is in the template output but the encrypted file is what's committed.</p></div>
+      </div>
+    `
+  },
+  {
+    id:'t12', icon:'🧠', short:'Software Engineering Practices',
+    title:'12. Software Engineering Practices',
+    subtitle:'Agile, SDLC, testing culture, and the shift-left mindset.',
+    background:`DevOps is fundamentally a culture shift before it's a toolset. The practices in this section — Agile methodologies, the Software Development Lifecycle, shift-left testing and security — define how high-performing engineering teams operate. A DevOps engineer who understands only the tools but not the organizational and process context will struggle to drive change or justify decisions to stakeholders. In 2026, platform engineering has emerged as the evolution of DevOps — building internal developer platforms (IDPs) that make the right way the easy way. Understanding DORA metrics (Deployment Frequency, Lead Time, Change Failure Rate, Mean Time to Recovery) is how you measure and prove the impact of your DevOps work.`,
+    concept:`
+      <h3>The SDLC — Software Development Lifecycle</h3>
+      <p>The SDLC describes the stages software moves through from idea to production and back:</p>
+      <ul>
+        <li><strong>Plan:</strong> Define requirements, create backlog, sprint planning</li>
+        <li><strong>Code:</strong> Development, code review, pair programming</li>
+        <li><strong>Build:</strong> Compile, package, containerize (CI triggers here)</li>
+        <li><strong>Test:</strong> Unit, integration, E2E, performance, security testing</li>
+        <li><strong>Release:</strong> Versioning, changelog, approval gates</li>
+        <li><strong>Deploy:</strong> Pipeline delivers artifact to production</li>
+        <li><strong>Operate:</strong> Monitoring, on-call, incident response</li>
+        <li><strong>Monitor:</strong> Observability, user feedback, DORA metrics</li>
+      </ul>
+      <p>DevOps collapses the walls between these stages, making the loop continuous and automated.</p>
+
+      <h3>DORA Metrics — Measuring DevOps Performance</h3>
+      <ul>
+        <li><strong>Deployment Frequency:</strong> How often you deploy to production. Elite: multiple times per day.</li>
+        <li><strong>Lead Time for Changes:</strong> Time from commit to production. Elite: under 1 hour.</li>
+        <li><strong>Change Failure Rate:</strong> Percentage of deployments causing incidents. Elite: 0-5%.</li>
+        <li><strong>Mean Time to Recovery (MTTR):</strong> Time to restore service after incident. Elite: under 1 hour.</li>
+      </ul>
+      <div class="callout-info"><p><strong>Why this matters for DevOps engineers:</strong> When stakeholders ask "is our DevOps practice working?", these four metrics are your answer. Instrument your pipelines and incident response to track them. Present trends, not just current values.</p></div>
+    `,
+    deepdive:`
+      <h3>Agile & Scrum — The Operating Model</h3>
+      <p>Scrum is the most common Agile framework. Understanding it helps DevOps engineers participate in planning, estimate infrastructure work accurately, and communicate timelines.</p>
+      <ul>
+        <li><strong>Sprint:</strong> 1-2 week timeboxed iteration. Fixed scope once started.</li>
+        <li><strong>Product Backlog:</strong> Prioritized list of all work. Owned by Product Owner.</li>
+        <li><strong>Sprint Backlog:</strong> Work committed to in this sprint.</li>
+        <li><strong>Daily Standup:</strong> 15-minute sync. What did I do? What will I do? What's blocking me?</li>
+        <li><strong>Sprint Review:</strong> Demo completed work to stakeholders.</li>
+        <li><strong>Retrospective:</strong> Team reflection on process. What went well? What to improve?</li>
+      </ul>
+
+      <h3>Shift-Left Testing — The Testing Pyramid</h3>
+      <p>Shift-left means catching problems earlier — during development, not in production. The testing pyramid defines the proportions:</p>
+      <pre><code><span class="comment">#       /\</span>
+<span class="comment">#      /E2E\          10% — Slow, expensive, fragile. Few, critical paths only.</span>
+<span class="comment">#     /------\</span>
+<span class="comment">#    /Integr. \       20% — Service integrations, DB queries, API contracts.</span>
+<span class="comment">#   /----------\</span>
+<span class="comment">#  /   Unit     \     70% — Fast, cheap, isolated. Most tests should be here.</span>
+<span class="comment"># /--------------\</span></code></pre>
+      <pre><code><span class="comment"># Unit test example — isolated, no external dependencies</span>
+import pytest
+from unittest.mock import MagicMock, patch
+from src.payment import calculate_fee
+
+def test_calculate_fee_standard():
+    assert calculate_fee(100.0, tier="standard") == 2.9
+
+def test_calculate_fee_zero_amount():
+    with pytest.raises(ValueError, match="Amount must be positive"):
+        calculate_fee(0, tier="standard")
+
+<span class="comment"># Integration test — real database, test container</span>
+@pytest.fixture(scope="session")
+def db():
+    <span class="comment"># testcontainers-python spins up a real PostgreSQL container</span>
+    from testcontainers.postgres import PostgresContainer
+    with PostgresContainer("postgres:16") as pg:
+        yield pg.get_connection_url()
+
+def test_user_creation_persists(db):
+    repo = UserRepository(db)
+    user = repo.create(email="test@example.com")
+    assert repo.get_by_email("test@example.com") == user</code></pre>
+
+      <h3>Shift-Left Security — DevSecOps</h3>
+      <p>Security checks integrated into the pipeline, not bolted on at the end.</p>
+      <pre><code><span class="comment"># .github/workflows/security.yml — security pipeline stages</span>
+
+<span class="comment"># 1. SAST — Static Application Security Testing (scans source code)</span>
+- name: Run Semgrep SAST
+  uses: returntocorp/semgrep-action@v1
+  with:
+    config: "p/owasp-top-ten p/python"
+
+<span class="comment"># 2. Dependency scanning (checks for vulnerable libraries)</span>
+- name: Run Safety (Python dependency audit)
+  run: |
+    pip install safety
+    safety check --json -r requirements.txt
+
+<span class="comment"># 3. Secret scanning (catches committed credentials)</span>
+- name: Scan for secrets with Gitleaks
+  uses: gitleaks/gitleaks-action@v2
+
+<span class="comment"># 4. Container scanning (Trivy — from Topic 5 CI pipeline)</span>
+<span class="comment"># 5. DAST — Dynamic Application Security Testing (scans running app)</span>
+- name: Run OWASP ZAP baseline scan
+  uses: zaproxy/action-baseline@v0.11.0
+  with:
+    target: 'https://staging.api.example.com'</code></pre>
+
+      <h3>Code Review Culture</h3>
+      <p>Code reviews are a quality gate AND a knowledge transfer mechanism. For DevOps engineers reviewing infrastructure code (Terraform, Kubernetes YAML, Ansible):</p>
+      <ul>
+        <li>Does this introduce least-privilege IAM? (Never wildcard *)</li>
+        <li>Is there a <code>tofu plan</code> output attached to the PR?</li>
+        <li>Are secrets handled properly? (Never in YAML or HCL directly)</li>
+        <li>Is there a rollback plan if this fails?</li>
+        <li>Has this been tested in staging first?</li>
+        <li>Are resource limits set on all Kubernetes containers?</li>
+      </ul>
+
+      <h3>Incident Management</h3>
+      <pre><code><span class="comment"># Incident Response Runbook Template</span>
+<span class="comment"># =======================================</span>
+<span class="comment"># Title: High Error Rate on Payment Service</span>
+<span class="comment"># Severity: P1 (Revenue Impact)</span>
+<span class="comment"># Last Updated: 2026-01-15</span>
+<span class="comment">#</span>
+<span class="comment"># Detection: Prometheus alert HighErrorRate fires</span>
+<span class="comment"># Impact: Users cannot complete payments</span>
+<span class="comment">#</span>
+<span class="comment"># Steps:</span>
+<span class="comment"># 1. Acknowledge alert in PagerDuty. Post in #incidents Slack channel.</span>
+<span class="comment"># 2. Check recent deployments: kubectl rollout history deployment/payment-api</span>
+<span class="comment"># 3. If recent deployment: kubectl rollout undo deployment/payment-api</span>
+<span class="comment"># 4. Check error logs: kubectl logs -l app=payment-api --since=10m | grep ERROR</span>
+<span class="comment"># 5. Check downstream dependencies: payment gateway status page</span>
+<span class="comment"># 6. Escalate to payment team lead if not resolved in 15 minutes</span>
+<span class="comment">#</span>
+<span class="comment"># Post-Incident:</span>
+<span class="comment"># - Write blameless post-mortem within 48 hours</span>
+<span class="comment"># - 5 Whys root cause analysis</span>
+<span class="comment"># - Action items with owners and deadlines</span></code></pre>
+
+      <h3>Branch Protection & Quality Gates</h3>
+      <pre><code><span class="comment"># GitHub branch protection via Terraform</span>
+resource "github_branch_protection" "main" {
+  repository_id = github_repository.app.node_id
+  pattern       = "main"
+
+  required_status_checks {
+    strict   = true    <span class="comment"># branch must be up-to-date with main</span>
+    contexts = [
+      "ci/test",
+      "ci/build",
+      "security/trivy",
+      "security/semgrep"
+    ]
+  }
+
+  required_pull_request_reviews {
+    dismiss_stale_reviews      = true
+    required_approving_review_count = 2
+    require_code_owner_reviews = true
+  }
+
+  push_restrictions = [github_team.platform.node_id]
+  force_push_allowed = false
+  delete_branch_on_merge = true
+}</code></pre>
+    `,
+    cheatsheet:`
+      <div class="situation-card">
+        <div class="situation">🔴 Production incident — what to do in the first 5 minutes</div>
+        <div class="note">1. Acknowledge → 2. Communicate (post in incident channel) → 3. Assess severity → 4. Check recent deployments → 5. Rollback if deployment caused it → 6. Escalate if not resolved in 15min</div>
+        <div class="watchout">⚠ Never try to fix forward during a P1 incident. Rollback first, investigate after service is restored.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🔴 PR blocked — required checks are failing</div>
+        <div class="cmd">Look at exactly which check failed</div> → fix the failing test/lint/scan → push a new commit
+        <div class="note">Never ask to merge without passing checks. That's why the checks exist.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Sprint planning — estimating infrastructure work</div>
+        <div class="note">Use story points relative to a known reference. "Setting up a new S3 bucket with proper IAM is a 2-pointer. Migrating a database with zero downtime is a 13-pointer." Always include testing and documentation time.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟡 Security scanner found a CRITICAL CVE in a dependency</div>
+        <div class="cmd">Update the dependency</div> → run tests → if not updatable, evaluate risk and add suppression with justification comment in a suppression file
+        <div class="note">Never suppress without a written justification and an expiry date for review.</div>
+      </div>
+      <div class="situation-card">
+        <div class="situation">🟢 How to measure if our DevOps improvements are working</div>
+        <div class="note">Track DORA metrics monthly: Deployment Frequency, Lead Time, Change Failure Rate, MTTR. Trending in the right direction = your work is having impact.</div>
+      </div>
+    `,
+    capstone:`
+      <div class="capstone-body">
+        <h3>🏗 Capstone: Full DevSecOps Repository Setup</h3>
+        <p style="color:#64748b;margin-bottom:1.5rem;font-size:0.9rem">Configure a GitHub repository with all quality gates, security scanning, branch protection, and a structured project board — simulating a production-grade engineering team setup.</p>
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Branch protection:</strong> Require 2 approvers, require all CI checks to pass, require up-to-date branch, prevent force pushes to main. Configure via Terraform (GitHub provider).</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Security pipeline:</strong> Add Semgrep (SAST), Gitleaks (secret scanning), and Trivy (container scan) to the GitHub Actions pipeline from Topic 8. All must pass before merge.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>CODEOWNERS:</strong> Create a <code>CODEOWNERS</code> file requiring the platform team to approve any changes to <code>.github/</code>, <code>infra/</code>, or <code>Dockerfile</code>.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Project board:</strong> Set up a GitHub Project board with columns: Backlog → In Progress → In Review → Done. Create 5 realistic user stories covering the infrastructure work from this course.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Runbook:</strong> Write a runbook for the most likely failure mode of your capstone application (high error rate). Include detection, diagnosis steps, rollback procedure, and escalation path.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Post-mortem template:</strong> Create a <code>POST_MORTEM_TEMPLATE.md</code> in the repo with: incident timeline, root cause (5 Whys), impact, what went well, action items with owners.</div></div>
+        <div class="callout-success"><p><strong>Verification:</strong> Try to push directly to main — it should be rejected. Open a PR without passing CI — it should be blocked from merging. Commit a fake AWS key — Gitleaks should catch it in CI. All security scans visible in PR checks.</p></div>
+      </div>
+    `
+  }
+];
+
+// ===================== APP STATE =====================
+let currentId = 'home';
+const chartsMap = {};
+
+// ===================== SIDEBAR =====================
+function buildSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  topics.forEach(t => {
+    const a = document.createElement('a');
+    a.href = '#';
+    a.id = 'nav-' + t.id;
+    a.className = 'nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-slate-400 cursor-pointer';
+    a.innerHTML = `<span style="font-size:1.1rem">${t.icon}</span><span>${t.short}</span>`;
+    a.onclick = e => { e.preventDefault(); loadView(t.id); };
+    nav.appendChild(a);
+  });
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+}
+
+// ===================== VIEWS =====================
+function loadView(id) {
+  currentId = id;
+  setActiveNav(id);
+  const container = document.getElementById('content-container');
+  container.innerHTML = '';
+
+  if (id === 'home') {
+    document.getElementById('top-bar-title').textContent = 'Dashboard';
+    container.innerHTML = buildHome();
+    setTimeout(buildCharts, 60);
+  } else {
+    const t = topics.find(x => x.id === id);
+    document.getElementById('top-bar-title').textContent = t.title;
+    container.innerHTML = buildTopic(t);
+    setupTabs(container);
+  }
+  container.scrollTop = 0;
+}
+
+// ===================== HOME =====================
+function buildHome() {
+  return `<div style="max-width:1100px;margin:0 auto" class="space-y-8 animate-in">
+    <div style="background:linear-gradient(135deg,#0a1628,#0f1e38);border:1px solid #1e3a5f;border-radius:14px;padding:2.5rem">
+      <h1 style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#f1f5f9;margin-bottom:1rem">DevOps Engineer 2026 — Definitive Masterclass</h1>
+      <p style="color:#7dd3fc;font-size:1rem;line-height:1.8">An exhaustive, self-contained mentorship document covering all 12 core pillars of modern DevOps. From Git internals and Linux namespaces to Kubernetes Gateway API, OpenTelemetry, and OpenTofu — written at the depth a senior engineer would teach, not document. Every topic includes a background connecting it to the broader DevOps lifecycle, full deep-dives with production-grade code examples, a situation-based cheat sheet, and a capstone project that exercises every subtopic.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+      <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Core Topics</div></div>
+      <div class="stat-card"><div class="stat-num">60+</div><div class="stat-label">Code Examples</div></div>
+      <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Capstone Projects</div></div>
+      <div class="stat-card"><div class="stat-num">2026</div><div class="stat-label">Current Standards</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div style="background:#0a1628;border:1px solid #1e3a5f;border-radius:12px;padding:1.5rem">
+        <h3 style="font-family:'Syne',sans-serif;color:#f1f5f9;font-size:1rem;font-weight:700;margin-bottom:0.5rem">DevOps Skill Matrix</h3>
+        <p style="color:#475569;font-size:0.8rem;margin-bottom:1rem">Competency distribution for senior roles in 2026</p>
+        <div class="chart-container"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div style="background:#0a1628;border:1px solid #1e3a5f;border-radius:12px;padding:1.5rem">
+        <h3 style="font-family:'Syne',sans-serif;color:#f1f5f9;font-size:1rem;font-weight:700;margin-bottom:0.5rem">Tool Ecosystem Shift</h3>
+        <p style="color:#475569;font-size:0.8rem;margin-bottom:1rem">Adoption trajectory 2024 → 2026</p>
+        <div class="chart-container"><canvas id="barChart"></canvas></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+      ${topics.map(t => `
+        <div onclick="loadView('${t.id}')" style="background:#0a1628;border:1px solid #1e3a5f;border-radius:10px;padding:1.25rem;cursor:pointer;transition:border-color 0.2s" onmouseover="this.style.borderColor='#2563eb'" onmouseout="this.style.borderColor='#1e3a5f'">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem">${t.icon}</div>
+          <div style="font-family:'Syne',sans-serif;color:#e2e8f0;font-weight:600;font-size:0.9rem">${t.short}</div>
+          <div style="color:#475569;font-size:0.78rem;margin-top:0.25rem">${t.subtitle}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function buildCharts() {
+  Chart.defaults.color = '#475569';
+  Chart.defaults.font.family = "'Inter', sans-serif";
+
+  if(chartsMap.radar) chartsMap.radar.destroy();
+  if(chartsMap.bar) chartsMap.bar.destroy();
+
+  const rc = document.getElementById('radarChart');
+  const bc = document.getElementById('barChart');
+  if (!rc || !bc) return;
+
+  chartsMap.radar = new Chart(rc.getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: ['Containers/K8s','IaC/Terraform','CI/CD','Cloud','Linux/OS','Observability','Programming','Security'],
+      datasets: [{
+        label: 'Senior DevOps',
+        data: [95, 90, 88, 85, 80, 85, 75, 80],
+        backgroundColor: 'rgba(37,99,235,0.15)',
+        borderColor: '#2563eb',
+        pointBackgroundColor: '#34d399',
+        borderWidth: 2, pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { r: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { display: false }, pointLabels: { color: '#64748b', font: { size: 10 } } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  chartsMap.bar = new Chart(bc.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['OpenTofu','Gateway API','OTel Standard','Podman','GHA Adoption','OIDC Auth'],
+      datasets: [
+        { label: '2024', data: [5, 10, 20, 30, 50, 25], backgroundColor: 'rgba(30,58,95,0.9)' },
+        { label: '2026', data: [60, 80, 88, 70, 85, 80], backgroundColor: 'rgba(37,99,235,0.8)' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#475569' } },
+        y: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 11 } } }
+      },
+      plugins: { legend: { labels: { color: '#64748b', boxWidth: 12 } } }
+    }
+  });
+}
+
+// ===================== TOPIC VIEW =====================
+function buildTopic(t) {
+  return `<div style="max-width:900px;margin:0 auto" class="animate-in topic-body">
+    <div style="margin-bottom:2rem">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">${t.icon}</div>
+      <h1 style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#f1f5f9;margin-bottom:0.4rem">${t.title}</h1>
+      <p style="color:#2563eb;font-size:1rem;font-weight:500">${t.subtitle}</p>
+    </div>
+
+    <div class="background-block">
+      <p>${t.background}</p>
+    </div>
+
+    <div style="display:flex;border-bottom:1px solid #1e293b;margin-bottom:2rem;overflow-x:auto">
+      <button class="tab-btn active px-5 py-3 text-slate-400 hover:text-slate-200" data-target="tc">Concept & Theory</button>
+      <button class="tab-btn px-5 py-3 text-slate-400 hover:text-slate-200" data-target="td">Deep Dives & Code</button>
+      <button class="tab-btn px-5 py-3 text-slate-400 hover:text-slate-200" data-target="ts">Cheat Sheet</button>
+      <button class="tab-btn px-5 py-3 text-slate-400 hover:text-slate-200" data-target="tp">Capstone Project</button>
+    </div>
+
+    <div id="tc" class="tab-pane active">${t.concept}</div>
+    <div id="td" class="tab-pane">${t.deepdive}</div>
+    <div id="ts" class="tab-pane">
+      <p style="color:#475569;font-size:0.8rem;margin-bottom:1.25rem;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:0.08em">Situation-Based Reference — Find the problem you are facing</p>
+      ${t.cheatsheet}
+    </div>
+    <div id="tp" class="tab-pane">${t.capstone}</div>
+  </div>`;
+}
+
+function setupTabs(container) {
+  const btns = container.querySelectorAll('.tab-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      btns.forEach(b => b.classList.remove('active'));
+      container.querySelectorAll('.tab-pane').forEach(p => { p.classList.remove('active'); p.classList.add('hidden-pane'); });
+      btn.classList.add('active');
+      const pane = container.querySelector('#' + target);
+      if (pane) { pane.classList.add('active'); pane.classList.remove('hidden-pane'); }
+    });
+  });
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  buildSidebar();
+  loadView('home');
+});
+</script>
+
+<style>
+.hidden-pane { display: none !important; }
+.tab-pane.active { display: block; }
+</style>
+</body>
+</html>
